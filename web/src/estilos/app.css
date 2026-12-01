@@ -1191,3 +1191,33 @@ a.ficha-dato:hover { box-shadow: 0 1px 0 rgba(30, 30, 30, 0.04), 0 18px 36px -18
 /* Accesibilidad con teclado (auditoría FN-18). */
 .publicacion__hora:hover time, .publicacion__hora:focus-visible time { text-decoration: underline; text-underline-offset: 3px; }
 .buscador:focus-within { outline: 2px solid var(--foco); outline-offset: 2px; }
+
+/* --- Acceso rápido a las cuentas de la demo (solo con ACCESO_RAPIDO_DEMO=1) ------------------------------------ */
+.acceso-rapido { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--linea); }
+.acceso-rapido__titulo {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0; padding: 4px 2px;
+  font-size: 14px; font-weight: 700; color: var(--tinta-2); cursor: pointer; list-style: none; border-radius: 8px;
+}
+.acceso-rapido__titulo::-webkit-details-marker { display: none; }
+.acceso-rapido__titulo:hover { color: var(--tinta); }
+.acceso-rapido__titulo:focus-visible { outline: 2px solid var(--foco); outline-offset: 2px; }
+.acceso-rapido__flecha { transition: transform 0.2s ease; flex: none; }
+.acceso-rapido[open] .acceso-rapido__flecha { transform: rotate(180deg); }
+.acceso-rapido[open] .acceso-rapido__cuentas { margin-top: 12px; animation: acceso-rapido-abrir 0.22s ease both; }
+@keyframes acceso-rapido-abrir { from { opacity: 0; transform: translateY(-4px); } }
+@media (prefers-reduced-motion: reduce) { .acceso-rapido__flecha, .acceso-rapido[open] .acceso-rapido__cuentas { transition: none; animation: none; } }
+.acceso-rapido__cuentas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.acceso-rapido__cuenta {
+  display: flex; align-items: center; gap: 10px; padding: 10px 12px; text-align: left; cursor: pointer;
+  border-radius: 14px; border: 1px solid var(--linea); background: var(--superficie); color: var(--tinta);
+  font: inherit; transition: transform 0.15s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.acceso-rapido__cuenta:hover:not(:disabled) { transform: translateY(-1px); border-color: var(--arena); box-shadow: var(--sombra); }
+.acceso-rapido__cuenta:focus-visible { outline: 2px solid var(--foco); outline-offset: 2px; }
+.acceso-rapido__cuenta:disabled { opacity: 0.6; cursor: wait; }
+.acceso-rapido__cuenta .avatar { width: 36px; height: 36px; font-size: 14px; }
+.acceso-rapido__cuenta > span:not(.avatar) { display: flex; flex-direction: column; min-width: 0; line-height: 1.25; }
+.acceso-rapido__cuenta strong { font-size: 14px; }
+.acceso-rapido__cuenta small { font-size: 12px; color: var(--tinta-3); }
+.acceso-rapido__nota { margin: 10px 0 0; font-size: 12px; color: var(--tinta-3); }
+@media (max-width: 520px) { .acceso-rapido__cuentas { grid-template-columns: 1fr; } }

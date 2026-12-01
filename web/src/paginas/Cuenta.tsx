@@ -1,7 +1,8 @@
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { FondoSeda } from "../componentes/FondoSeda";
 import { Link, Navigate, useNavigate, useSearchParams } from "react-router-dom";
 import { api, destinoSeguro, ErrorApi } from "../api";
+import { Avatar } from "../componentes/Avatar";
 import { BotonTema } from "../componentes/BotonTema";
 import { PanelVivo } from "../componentes/PanelVivo";
 import { useSesion } from "../sesion";
@@ -60,6 +61,59 @@ function Pantalla({ referencia, titulo, ayuda, children }: { referencia: string;
   );
 }
 
+// Acceso rápido a las cuentas de la demo, solo para presentar (como en WheelsOn). La API solo lo ofrece si
+// ACCESO_RAPIDO_DEMO=1; si no, responde 404 y este bloque no aparece.
+interface CuentaDemo { nombre_usuario: string; nombre_visible: string; rol: string; foto: string | null; descripcion: string }
+
+function AccesoRapido({ alEntrar }: { alEntrar: () => void }) {
+  const { refrescar } = useSesion();
+  const [cuentas, setCuentas] = useState<CuentaDemo[]>([]);
+  const [entrando, setEntrando] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  useEffect(() => {
+    let vivo = true;
+    api<{ cuentas: CuentaDemo[] }>("/social/v1/acceso-rapido").then((r) => vivo && setCuentas(r.cuentas)).catch(() => {});
+    return () => { vivo = false; };
+  }, []);
+  if (!cuentas.length) return null;
+  const entrarComo = async (nombre: string) => {
+    setEntrando(nombre);
+    setError(null);
+    try {
+      await api(`/social/v1/acceso-rapido/${encodeURIComponent(nombre)}`, { metodo: "POST" });
+      await refrescar();
+      alEntrar();
+    } catch (err) {
+      setError(err instanceof ErrorApi ? err.message : "No se pudo entrar con esa cuenta.");
+    } finally {
+      setEntrando(null);
+    }
+  };
+  return (
+    <details className="acceso-rapido">
+      <summary className="acceso-rapido__titulo">
+        Entrar rápido como…
+        <svg className="acceso-rapido__flecha" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+      </summary>
+      <div className="acceso-rapido__cuentas">
+        {cuentas.map((c) => (
+          <button key={c.nombre_usuario} type="button" className="acceso-rapido__cuenta" disabled={entrando !== null}
+            onClick={() => entrarComo(c.nombre_usuario)}>
+            <Avatar nombre={c.nombre_visible} foto={c.foto} />
+            <span>
+              <strong>{entrando === c.nombre_usuario ? "Entrando…" : c.nombre_visible}</strong>
+              <small>{c.descripcion}</small>
+            </span>
+          </button>
+        ))}
+      </div>
+      {error && <p className="aviso" role="alert">{error}</p>}
+      <p className="acceso-rapido__nota">Cuentas de demostración, solo para la presentación.</p>
+    </details>
+  );
+}
+
 export function Entrar() {
   const { entrar, usuario, cargando } = useSesion();
   const navegar = useNavigate();
@@ -95,6 +149,7 @@ export function Entrar() {
         {error && <p className="aviso" role="alert">{error}</p>}
         <button className="boton boton--ancho" disabled={enviando}>{enviando ? "Entrando…" : "Entrar a Parrhesia"} <span aria-hidden="true">→</span></button>
       </form>
+      <AccesoRapido alEntrar={() => navegar(destinoSeguro(parametros.get("siguiente")), { replace: true })} />
       <p className="acceso__nota">¿No tienes cuenta? <Link to="/registro" className="marca-texto">Créala aquí</Link></p>
       <p className="acceso__seguridad">Sesión protegida: ningún script de la página puede leerla y se cierra en el servidor al salir. Tras 5 intentos fallidos, el acceso se pausa 15 minutos.</p>
     </Pantalla>

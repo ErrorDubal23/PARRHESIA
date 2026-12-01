@@ -128,13 +128,22 @@ contraseña de las cuentas de la demo: anótala.**
 ## Usuarios de prueba
 
 Todas las cuentas de la demo usan la contraseña que imprimió el paso 5. El correo es
-`<usuario>@demo.parrhesia.local`.
+`<usuario>@demo.parrhesia.local`. Estas cuatro muestran todo lo que hace la aplicación:
 
-| Usuario | Correo |
-|---|---|
-| `laura_castano` | `laura_castano@demo.parrhesia.local` |
-| `alejandro_pineda` | `alejandro_pineda@demo.parrhesia.local` |
-| `camila_ortega` | `camila_ortega@demo.parrhesia.local` |
+| Usuario | Rol | Para mostrar |
+|---|---|---|
+| `laura_castano` | usuaria | Inicio lleno, publicar, reaccionar; modera dos comunidades |
+| `camila_ortega` | usuaria | Administra la comunidad *Datos abiertos Colombia* |
+| `mariana_quintero` | verificadora | Página *Revisiones*: confirmar o corregir una verificación |
+| `valentina_rios` | administradora | Página *Equipo*: roles con motivo y bitácora |
+
+Los roles de Mariana y Valentina los pone `db/semillas/demo.py` al sembrar, con el procedimiento que deja la
+bitácora.
+
+**Acceso rápido (para presentar).** Con `ACCESO_RAPIDO_DEMO=1` en `.env` y `docker compose up -d social`, la
+pantalla de entrar muestra un botón por cada una de esas cuatro cuentas, sin escribir la contraseña (como en
+WheelsOn). Está apagado por defecto y aun encendido solo sirve para esas cuentas de la demo, nunca para una cuenta
+real.
 
 También puedes crear tu propia cuenta en *Crear cuenta*. Para que sea **administradora** (registra figuras
 públicas y asigna verificadores en la página *Equipo*):

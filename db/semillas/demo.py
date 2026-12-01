@@ -610,6 +610,11 @@ def etiqueta_de(texto: str) -> str:
     return "_"
 
 
+# Cuentas de la demo con rol, para mostrar en la presentación las pantallas de revisión y de equipo (y para el
+# acceso rápido de src/servicios/social/acceso_demo.py).
+ROLES_DEMO = {"mariana_quintero": "verificador", "valentina_rios": "admin"}
+
+
 def sembrar(conn, seguidor: str | None) -> None:
     cur = conn.cursor()
     cur.execute("SELECT count(*) FROM social.usuario WHERE correo LIKE %s", (f"%@{DOMINIO}",))
@@ -809,6 +814,11 @@ def sembrar(conn, seguidor: str | None) -> None:
             cur.execute("""INSERT INTO social.integrante (comunidad_id, usuario_id, papel, desde) VALUES (%s, %s, 'integrante', %s)
                            ON CONFLICT DO NOTHING""", (info["id"], ids_seguidor, AHORA - timedelta(days=AZAR.uniform(DIAS, DIAS + 5))))
 
+    # Roles de las cuentas de la presentación (acceso rápido), con su bitácora como cualquier cambio de rol.
+    for usuario, rol in ROLES_DEMO.items():
+        cur.execute("CALL social.asignar_rol_consola(%s, %s, %s)",
+                    (ids[usuario], rol, "Rol de la cuenta de demostración para la presentación."))
+
     cur.execute("SELECT count(*) FROM social.publicacion p JOIN social.usuario u ON u.id = p.autor_id WHERE u.correo LIKE %s",
                 (f"%@{DOMINIO}",))
     total = cur.fetchone()[0]
@@ -912,6 +922,9 @@ FUERA_DE_LA_DEMO = {
              + (SELECT count(*) FROM social.propuesta_figura
                 WHERE propuesta_por IN (SELECT id FROM demo_usuario) OR resuelta_por IN (SELECT id FROM demo_usuario))
              + (SELECT count(*) FROM social.bitacora_figura WHERE actor_id IN (SELECT id FROM demo_usuario))""",
+    "cambios de rol hechos por la demo a cuentas que no son de la demo": """
+        SELECT count(*) FROM social.cambio_rol
+        WHERE actor_id IN (SELECT id FROM demo_usuario) AND usuario_id NOT IN (SELECT id FROM demo_usuario)""",
     "acciones de la demo en comunidades que no son de la demo": """
         SELECT count(*) FROM social.bitacora_comunidad
         WHERE comunidad_id NOT IN (SELECT id FROM demo_comunidad)
@@ -952,6 +965,7 @@ BORRADOS = [
     ("social.sesion", "usuario_id IN (SELECT id FROM demo_usuario)"),
     ("social.nombre_anterior", "usuario_id IN (SELECT id FROM demo_usuario)"),
     ("social.intento_acceso", f"correo LIKE '%@{DOMINIO}'"),
+    ("social.cambio_rol", "usuario_id IN (SELECT id FROM demo_usuario)"),
     ("social.usuario", "id IN (SELECT id FROM demo_usuario)"),
     # Las etiquetas que solo usaba la demo.
     ("social.etiqueta", """id IN (SELECT id FROM demo_etiqueta)
@@ -970,7 +984,7 @@ TABLAS_CON_TRIGGERS = ["verificacion.entrega_evento", "verificacion.evento_salid
                        "verificacion.evidencia", "verificacion.verificacion", "verificacion.guia_redactada",
                        "verificacion.verificacion_externa", "verificacion.consulta_externa", "verificacion.afirmacion",
                        "social.reaccion", "social.bitacora_comunidad", "social.publicacion", "social.integrante",
-                       "social.seguimiento", "social.sesion", "social.intento_acceso", "social.entrega_evento",
+                       "social.seguimiento", "social.sesion", "social.intento_acceso", "social.cambio_rol", "social.entrega_evento",
                        "social.evento_salida"]
 
 

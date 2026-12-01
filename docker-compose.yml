@@ -91,6 +91,8 @@ services:
       GRAFO_URL: http://grafo:8000
       # En local la app corre en http://localhost; con HTTPS (producción) debe ser true.
       COOKIE_SEGURA: ${COOKIE_SEGURA:-false}
+      # Botones de acceso rápido a las cuentas de la demo, solo para presentar (apagado por defecto).
+      ACCESO_RAPIDO_DEMO: ${ACCESO_RAPIDO_DEMO:-0}
       FOTOS_DIR: /datos/fotos
     volumes:
       - fotos:/datos/fotos   # fotos de perfil: persisten como las bases

@@ -598,3 +598,8 @@ def registrar_declaracion(figura_id: UUID, datos: NuevaDeclaracion, usuario: Usu
 from servicios.social import comunidades  # noqa: E402  (al final: el módulo usa conexion e id_de de aquí)
 
 app.include_router(comunidades.router)
+
+# --- Acceso rápido a las cuentas de la demo (solo si ACCESO_RAPIDO_DEMO=1; apagado, sus rutas no existen) ------
+from servicios.social import acceso_demo  # noqa: E402
+
+app.include_router(acceso_demo.router)
