@@ -350,9 +350,13 @@ input:-webkit-autofill, input:-webkit-autofill:hover, input:-webkit-autofill:foc
   border: 1px solid color-mix(in srgb, var(--tinta) 14%, transparent);
   box-shadow: var(--brillo), var(--elevacion-1), 0 0 36px -10px color-mix(in srgb, var(--acento-fuerte) 55%, transparent);
 }
-.buscador::before {     /* la media luna: un borde dorado que sale por detrás del lado izquierdo */
-  content: ""; position: absolute; z-index: -1; top: -1px; bottom: -1px; left: -7px; width: 64px; border-radius: 999px 0 0 999px;
-  border-left: 7px solid var(--brillo-dorado); filter: drop-shadow(-4px 0 10px color-mix(in srgb, var(--brillo-dorado) 70%, transparent));
+/* La media luna: una sombra dorada con la misma forma de cápsula, corrida 6 px a la izquierda. Una sombra exterior
+   nunca se pinta debajo de su propia caja, así que solo asoma la franja que sobresale por la izquierda: gruesa en
+   el centro y en cero en las puntas, siguiendo exactamente la curva de la barra. */
+.buscador::before {
+  content: ""; position: absolute; z-index: -1; inset: -1px; border-radius: inherit; pointer-events: none;
+  box-shadow: -6px 0 0 0 var(--brillo-dorado);
+  filter: drop-shadow(-3px 0 7px color-mix(in srgb, var(--brillo-dorado) 65%, transparent)); /* el brillo sale solo de la luna */
 }
 .buscador svg { width: 22px; height: 22px; color: var(--tinta-2); }
 .buscador input { font-size: 15.5px; }

@@ -585,7 +585,7 @@ a.ficha-dato:hover { box-shadow: 0 1px 0 rgba(30, 30, 30, 0.04), 0 18px 36px -18
 .personas { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
 .persona { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 14px 18px; }
 .persona__quien { display: flex; gap: 12px; align-items: flex-start; min-width: 0; }
-.persona__quien > span { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.persona__quien > span:not(.avatar) { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .persona__quien small { font-size: 13px; }
 .persona__bio { font-size: 14px; color: var(--tinta-2); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 
@@ -740,7 +740,7 @@ a.ficha-dato:hover { box-shadow: 0 1px 0 rgba(30, 30, 30, 0.04), 0 18px 36px -18
 .sugeridas__todas { margin-top: 22px; }
 .motivo-sugerencia { font-size: 13px; color: var(--tinta-2); }
 .relacionadas { margin-top: 14px; }
-.relacionadas .persona__quien > span { display: flex; flex-direction: column; gap: 2px; }
+.relacionadas .persona__quien > span:not(.avatar) { display: flex; flex-direction: column; gap: 2px; }
 
 /* Analizar un enlace (decisión 29) */
 .analizar__ayuda { max-width: 640px; margin: -6px 0 18px; }
@@ -812,7 +812,7 @@ a.ficha-dato:hover { box-shadow: 0 1px 0 rgba(30, 30, 30, 0.04), 0 18px 36px -18
 .persona { display: flex; align-items: center; gap: 10px; }
 .persona__enlace { display: flex; align-items: center; gap: 12px; flex: 1; min-width: 0; }
 .persona__enlace .avatar { width: 46px; height: 46px; }
-.persona__enlace > span { display: flex; flex-direction: column; line-height: 1.25; min-width: 0; }
+.persona__enlace > span:not(.avatar) { display: flex; flex-direction: column; line-height: 1.25; min-width: 0; }
 .persona__enlace strong, .persona__enlace small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .persona__enlace small { color: var(--tinta-3); font-size: 13px; }
 .persona__detalle { font-size: 12px !important; }
@@ -873,7 +873,7 @@ a.ficha-dato:hover { box-shadow: 0 1px 0 rgba(30, 30, 30, 0.04), 0 18px 36px -18
 .superior { grid-template-columns: minmax(0, 1fr) 340px; }
 .lateral__yo > span:not(.avatar) { display: flex; flex-direction: column; line-height: 1.25; font-size: 13px; min-width: 0; }
 .lateral__yo > span:not(.avatar) strong, .lateral__yo > span:not(.avatar) small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.persona__enlace > span { gap: 1px; }
+.persona__enlace > span:not(.avatar) { gap: 1px; }
 .boton-seguir { padding: 8px 14px; }
 @media (max-width: 1100px) { .contenido { grid-template-columns: minmax(0, 1fr); } .superior { grid-template-columns: minmax(0, 1fr) auto; } }
 /* Pantallas anchas: el feed y la columna derecha se centran en el espacio disponible (sin hueco a la derecha),
@@ -1004,8 +1004,8 @@ a.ficha-dato:hover { box-shadow: 0 1px 0 rgba(30, 30, 30, 0.04), 0 18px 36px -18
   position: absolute; z-index: 2; left: 0; right: 0; bottom: -4px;
   display: flex; justify-content: center;
 }
-.grupo-comunidad__personas img { width: 42.7%; aspect-ratio: 1; margin: 0 -6%; }
-.grupo-comunidad__personas img:nth-child(2) { transform: translateY(6%); }
+.grupo-comunidad__personas svg { width: 42.7%; aspect-ratio: 1; margin: 0 -6%; overflow: hidden; }
+.grupo-comunidad__personas svg:nth-child(2) { transform: translateY(6%); }
 .grupo-comunidad--grande { --ancho: 190px; }
 .comunidad-fila { padding: 12px 20px 12px 12px; }
 @media (max-width: 720px) {

@@ -1,9 +1,9 @@
 // Comunidades (decisión 28): encontrar y crear comunidades, y la página de cada una. Los permisos los
 // decide la base (social.puede); la app solo muestra lo que cada papel puede hacer.
-import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
+import { useCallback, useEffect, useRef, useState, type CSSProperties, type FormEvent } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { api, ErrorApi, haceCuanto } from "../api";
-import { Avatar } from "../componentes/Avatar";
+import { Avatar, colorDeInicial } from "../componentes/Avatar";
 import * as I from "../componentes/Iconos";
 import { usePublicar } from "../componentes/Marco";
 import { comoFallo, MostrarFallo, type Fallo } from "../componentes/NoEncontrado";
@@ -29,7 +29,8 @@ const mensaje = (e: unknown, defecto: string) => (e instanceof ErrorApi ? e.mess
 function Simbolo({ c, grande = false }: { c: Pick<Comunidad, "nombre" | "imagen">; grande?: boolean }) {
   return c.imagen
     ? <img className={`simbolo-comunidad${grande ? " simbolo-comunidad--grande" : ""}`} src={c.imagen} alt="" />
-    : <span className={`simbolo-comunidad${grande ? " simbolo-comunidad--grande" : ""}`} aria-hidden="true">{c.nombre.slice(0, 1).toUpperCase()}</span>;
+    : <span className={`simbolo-comunidad${grande ? " simbolo-comunidad--grande" : ""}`} aria-hidden="true"
+        style={{ background: colorDeInicial(c.nombre).fondo, color: colorDeInicial(c.nombre).letra }}>{c.nombre.slice(0, 1).toUpperCase()}</span>;
 }
 
 /**
@@ -38,6 +39,10 @@ function Simbolo({ c, grande = false }: { c: Pick<Comunidad, "nombre" | "imagen"
  * public/personitas. Cada comunidad recibe siempre el mismo trío, elegido por su id: no dice nada de quién la integra.
  */
 const PERSONITAS = 12;
+// Tonos de piel (de claro a oscuro) y colores de ropa de la paleta de la app. Se eligen con el mismo generador que
+// el trío, así que cada comunidad conserva siempre su grupo; la ropa nunca repite el color del fondo.
+const PIELES = ["#f7dcc2", "#edc39c", "#d9a273", "#bb7d52", "#93603b", "#6e4429"];
+const ROPAS = ["#f2c24f", "#5a8fc1", "#7aab6e", "#4ea6a4", "#7d9bb3", "#e07a5f", "#b58bd6", "#e8a0a8", "#8cc7e8", "#f4f1ea"];
 function Grupo({ c, grande = false }: { c: Pick<Comunidad, "id" | "nombre" | "imagen">; grande?: boolean }) {
   // FNV-1a del id y luego pasos de un generador simple: reparte bien aunque los id se parezcan.
   let h = 2166136261;
@@ -48,12 +53,18 @@ function Grupo({ c, grande = false }: { c: Pick<Comunidad, "id" | "nombre" | "im
     const n = (h >>> 8) % PERSONITAS;
     if (!trio.includes(n)) trio.push(n);
   }
+  const fondo = colorDeInicial(c.id).fondo;
+  const siguiente = () => { h = (Math.imul(h, 1664525) + 1013904223) >>> 0; return h >>> 8; };
+  const ropas = ROPAS.filter((r) => r !== fondo);
+  const estilos = trio.map(() => ({ "--piel": PIELES[siguiente() % PIELES.length], "--ropa": ropas[siguiente() % ropas.length] }) as CSSProperties);
   // Todo en un mismo plano de 150 x 100: la pancarta (tela ondulada) va por encima de las cabezas y la
   // sostienen dos palos que bajan hasta las manos de las personas de los extremos; las manos quedan por delante.
   const clip = `pancarta-${c.id}`;
   const tela = "M8 9 Q41 4 75 9 T142 9 L142 40 Q109 45 75 40 T8 40 Z";
   return (
-    <span className={`grupo-comunidad${grande ? " grupo-comunidad--grande" : ""}`} aria-hidden="true">
+    // Fondo de uno de los diez colores de los avatares ilustrados, fijo para cada comunidad (por su id).
+    <span className={`grupo-comunidad${grande ? " grupo-comunidad--grande" : ""}`} aria-hidden="true"
+      style={{ background: fondo }}>
       <svg className="grupo-comunidad__pancarta" viewBox="0 0 150 100">
         <defs><clipPath id={clip}><path d={tela} /></clipPath></defs>
         <rect x="5.5" y="3" width="4" height="80" rx="2" className="palo" />
@@ -65,7 +76,11 @@ function Grupo({ c, grande = false }: { c: Pick<Comunidad, "id" | "nombre" | "im
         <path d={tela} className="borde" />
       </svg>
       <span className="grupo-comunidad__personas">
-        {trio.map((n, i) => <img key={i} src={`/personitas/p${String(n + 1).padStart(2, "0")}.svg`} alt="" loading="lazy" decoding="async" />)}
+        {trio.map((n, i) => (
+          <svg key={i} viewBox="0 0 1744 1744" style={estilos[i]}>
+            <use href={`/personitas/p${String(n + 1).padStart(2, "0")}.svg#persona`} />
+          </svg>
+        ))}
       </span>
     </span>
   );

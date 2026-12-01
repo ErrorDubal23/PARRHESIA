@@ -1056,7 +1056,10 @@ def limpiar(conn, incluir_de: str | None = None, con_pruebas: bool = False) -> N
 # porque una cara real en una cuenta ficticia sería atribuirle a alguien lo que nunca dijo.
 # Fondos de color apagados (referencia visual del 23 nov 2026): mostaza, azul acero, salvia, verde azulado y
 # azul pizarra. DiceBear elige uno por cuenta a partir del nombre: el color no significa nada.
+# Los avatares ya vienen con tono de piel y ropa de color en db/semillas/avatares/ (generar_avatares.py): así la
+# demo no necesita internet. Si falta alguno, se pide a DiceBear sin colorear.
 AVATAR = "https://api.dicebear.com/9.x/notionists/png?seed={}&size=400&backgroundColor=f2c24f,5a8fc1,7aab6e,4ea6a4,7d9bb3"
+AVATARES = Path(__file__).resolve().parent / "avatares"
 GUARDAR_FOTO = (
     "import sys\n"
     "from servicios.comun.configuracion import conectar_postgres\n"
@@ -1078,7 +1081,8 @@ def poner_fotos(conn, todas: bool = False) -> None:
     with httpx.Client(timeout=20) as http:
         for uid, usuario in cuentas:
             try:
-                png = http.get(AVATAR.format(usuario)).raise_for_status().content
+                local = AVATARES / f"{usuario}.png"
+                png = local.read_bytes() if local.exists() else http.get(AVATAR.format(usuario)).raise_for_status().content
                 subprocess.run(["docker", "compose", "exec", "-T", "social", "python", "-c", GUARDAR_FOTO, uid],
                                cwd=RAIZ, input=png, check=True, capture_output=True, timeout=60)
                 puestas += 1
