@@ -44,9 +44,11 @@ qué se comparte) que se alimenta sola desde PostgreSQL y sirve para el inicio, 
 | Carpeta | Qué contiene |
 |---|---|
 | `db/migrations/` | La base de datos, en scripts numerados (tablas, restricciones, procedimientos, triggers, permisos). [db/LEEME.md](db/LEEME.md) explica cada uno |
+| `sql/` | El mismo esquema agrupado por tipo, como lo sugiere el enunciado: `01_schema`, `02_functions`, `03_procedures`, `04_views`, `05_triggers`, `06_seed` (datos de prueba en SQL puro) y `07_permisos`. Se exporta de la base; la fuente de verdad son las migraciones |
 | `db/semillas/`, `db/consola/` | Datos de demostración y tareas de administración |
 | `diagramas/` | MER (notación de Chen), modelo relacional y grafo, en `.png` y `.drawio` |
 | `docs/diseno/` | Diseño del proyecto: MER, modelo relacional, grafo, lógica de la base, APIs, Docker |
+| `docs/entrega/` | Entrega final: el documento ([PDF](docs/entrega/documento/main.pdf)), el [diccionario de datos](docs/entrega/diccionario_datos.md), el [anexo con cada función, procedimiento, vista y trigger](docs/entrega/anexo_logica.md) y la colección de Postman para la demostración de la API |
 | `src/servicios/` | Los microservicios |
 | `src/app/` | Conectores de datos oficiales (DANE, Banco de la República, Policía) |
 | `web/` | La página web |
@@ -189,5 +191,23 @@ uv run pytest
 ```
 
 Las pruebas crean una base temporal con todas las migraciones y la borran al terminar: la base real no se toca.
+
+## Documentos de la entrega
+
+- **Documento** (5 páginas): [docs/entrega/documento/main.pdf](docs/entrega/documento/main.pdf). Fuente en LaTeX; se compila con `tectonic main.tex`.
+- **Diccionario de datos y anexo de la lógica**: se generan leyendo las descripciones guardadas en la base (`COMMENT ON`), junto con la carpeta `sql/`:
+
+  ```bash
+  uv run python scripts/entrega/generar_entrega.py
+  ```
+
+- **Diagrama de arquitectura**: `diagramas/ARQ_1_arquitectura.png` (`uv run python diagramas/generar_diagramas.py arquitectura`).
+- **Datos de prueba en SQL puro**: `sql/06_seed.sql` crea 3 cuentas (contraseña `semilla2026`), una comunidad, publicaciones y reacciones usando los procedimientos:
+
+  ```bash
+  docker compose exec -T db sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB"' < sql/06_seed.sql
+  ```
+
+- **Demostración de la API con Postman**: importar `docs/entrega/Parrhesia_API.postman_collection.json`, poner la contraseña en la variable `clave` y correr las 14 peticiones en orden (crear, leer, actualizar y retirar una publicación, y leer las vistas).
 
 Para revisar que PostgreSQL y Neo4j estén coherentes y que la base cumpla sus reglas: `uv run python scripts/auditoria/coherencia.py` (solo lee).

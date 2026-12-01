@@ -846,6 +846,108 @@ def grafo_desde_postgres() -> Lienzo:
     return l
 
 
+def arquitectura() -> Lienzo:
+    """Contenedores, red de Docker, puertos y volúmenes (como la figura 1 del enunciado, con nuestros servicios)."""
+    l = Lienzo("Arquitectura")
+    caja = "rounded=1;whiteSpace=wrap;html=1;arcSize=6;"
+    flecha = "endArrow=block;endFill=1;html=1;strokeWidth=2;"
+    l.vertice("<b>Arquitectura · contenedores, red de Docker y volúmenes</b>",
+              f"text;html=1;align=left;verticalAlign=middle;fontSize=20;fontColor={AZUL};", 40, 16, 1400, 40)
+
+    # Cliente (fuera de la red de Docker)
+    cliente = l.vertice("<b>CLIENTE</b><br><br>Navegador (página React)<br>Postman / curl",
+                        f"{caja}fillColor=#FFFFFF;strokeColor=#222222;strokeWidth=2;fontSize=14;", 40, 330, 190, 150)
+
+    # Red de Docker
+    l.vertice("", f"{caja}dashed=1;dashPattern=8 6;fillColor=#FAFAFA;strokeColor={ROJO};strokeWidth=2.5;", 300, 80, 1400, 760)
+    l.vertice("<b>RED INTERNA DE DOCKER (docker-compose)</b>",
+              f"text;html=1;align=center;fontSize=16;fontColor={ROJO};", 300, 92, 1400, 30)
+
+    # Contenedores de aplicación: puerta + microservicios
+    l.vertice("", f"{caja}fillColor=#FFFFFF;strokeColor=#222222;strokeWidth=2;", 330, 140, 640, 670)
+    l.vertice("<b>CONTENEDORES DE APLICACIÓN</b>", f"{caja}fillColor=#1E1E1E;fontColor=#FFFFFF;strokeColor=#1E1E1E;fontSize=14;",
+              330, 140, 640, 44)
+    puerta = l.vertice("<b>puerta</b> · Nginx<br><font style=\"font-size:11px\">página web + /api/*<br>único puerto publicado: "
+                       "127.0.0.1:8080</font>",
+                       f"{caja}fillColor={AMARILLO};strokeColor={AMARILLO_BORDE};strokeWidth=1.5;fontSize=13;", 360, 200, 580, 70)
+    servicios = [
+        ("social", "cuentas, publicaciones, comunidades, figuras"), ("verificacion", "conclusiones, enlaces, revisiones"),
+        ("oficial", "series y datos oficiales"), ("temas", "temas del día y medios"),
+    ]
+    ids_api = []
+    for i, (nombre, que) in enumerate(servicios):  # en una fila, bajo la puerta: las flechas no se cruzan
+        ids_api.append(l.vertice(f"<b>{nombre}</b><br><font style=\"font-size:10px\">FastAPI :8000</font><br>"
+                                 f"<font style=\"font-size:11px\">{que}</font>",
+                                 f"{caja}fillColor={AZUL_CLARO};strokeColor={AZUL};strokeWidth=1.5;fontSize=12;",
+                                 360 + i * 148, 320, 136, 120))
+    trabajadores = l.vertice("<b>Trabajadores</b> (sin puerto, leen colas y outbox)<br><font style=\"font-size:11px\">verificacion-trabajador · "
+                             "ia-trabajador · temas-trabajador</font>",
+                             f"{caja}fillColor=#EEF1F5;strokeColor=#6B7785;strokeWidth=1.5;fontSize=12;", 360, 490, 580, 60)
+    grafo = l.vertice("<b>grafo</b> · FastAPI :8000 + grafo-trabajador<br><font style=\"font-size:11px\">lee el outbox y "
+                      "proyecta la red en Neo4j; inicio, tendencias, sugerencias</font>",
+                      f"{caja}fillColor=#EAF5EA;strokeColor=#2E6B4F;strokeWidth=1.5;fontSize=12;", 360, 575, 580, 64)
+    preparar = l.vertice("<b>preparar</b> (corre una vez y termina)<br><font style=\"font-size:11px\">aplica las migraciones "
+                         "0001–0041 y las claves de los roles</font>",
+                         f"{caja}dashed=1;fillColor=#FFFFFF;strokeColor=#6B7785;fontSize=12;", 360, 665, 580, 56)
+    l.vertice("<font style=\"font-size:11px\">Cada servicio entra a PostgreSQL con <b>su propio rol</b> (svc_social, "
+              "svc_verificacion…) y permisos mínimos.<br>Conexión: <b>host=db, puerto 5432</b>, claves por variables de entorno.</font>",
+              "text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;", 360, 735, 580, 60)
+    for i, a in enumerate(ids_api):
+        l.arista(puerta, a, f"endArrow=block;endFill=1;html=1;strokeColor={AZUL};strokeWidth=1.2;"
+                            f"exitX={(68 + i * 148) / 580:.3f};exitY=1;entryX=0.5;entryY=0;")
+    l.vertice("<font style=\"font-size:10px\">/api/social · /api/verificacion · /api/oficial · /api/temas</font>",
+              f"text;html=1;align=center;fontColor={AZUL};", 360, 278, 580, 20)
+
+    # Contenedor de base de datos
+    l.vertice("", f"{caja}fillColor=#FFFFFF;strokeColor=#222222;strokeWidth=2;", 1060, 140, 610, 420)
+    l.vertice("<b>CONTENEDOR DE BASE DE DATOS · db</b>", f"{caja}fillColor={ROJO};fontColor=#FFFFFF;strokeColor={ROJO};fontSize=14;",
+              1060, 140, 610, 44)
+    l.vertice("<b>PostgreSQL 17</b> · fuente de verdad", "text;html=1;align=center;fontSize=15;", 1060, 196, 610, 30)
+    piezas = [("Tablas", "68 en 5 esquemas"), ("Vistas", "6 (1 materializada)"), ("Funciones", "66 (+ 39 de trigger)"),
+              ("Procedimientos", "55, con transacciones"), ("Triggers", "104"), ("Outbox", "eventos para Neo4j")]
+    for i, (pieza, cuanto) in enumerate(piezas):
+        x = 1090 + (i % 2) * 290
+        y = 236 + (i // 2) * 62
+        l.vertice(f"<b>{pieza}</b><br><font style=\"font-size:11px\">{cuanto}</font>",
+                  f"{caja}fillColor=#F2F2F2;strokeColor=#8A8A8A;fontSize=13;", x, y, 260, 50)
+    db = l.vertice("", "text;html=1;", 1060, 445, 4, 10)  # ancla de las conexiones (borde izquierdo del contenedor)
+    l.vertice("<b>Volumen persistente</b><br>pgdata", f"{caja}fillColor=#FFF4D6;strokeColor={AMARILLO_BORDE};strokeWidth=2;fontSize=12;",
+              1250, 430, 230, 56)
+    l.vertice("<font style=\"font-size:11px\">modelo y lógica cargados por scripts SQL numerados (db/migrations)</font>",
+              "text;html=1;align=center;whiteSpace=wrap;fontColor=#555555;", 1090, 500, 550, 40)
+
+    # Neo4j
+    l.vertice("", f"{caja}fillColor=#FFFFFF;strokeColor=#222222;strokeWidth=2;", 1060, 600, 610, 210)
+    l.vertice("<b>CONTENEDOR NoSQL · neo4j</b>", f"{caja}fillColor=#2E6B4F;fontColor=#FFFFFF;strokeColor=#2E6B4F;fontSize=14;",
+              1060, 600, 610, 44)
+    neo = l.vertice("<b>Neo4j 5</b> · grafo de la red<br><font style=\"font-size:11px\">copia de PostgreSQL alimentada por "
+                    "el outbox;<br>se puede reconstruir desde cero</font>",
+                    f"{caja}fillColor=#EAF5EA;strokeColor=#2E6B4F;fontSize=13;", 1090, 670, 320, 90)
+    l.vertice("<b>Volumen persistente</b><br>neo4jdata", f"{caja}fillColor=#FFF4D6;strokeColor={AMARILLO_BORDE};strokeWidth=2;fontSize=12;",
+              1430, 687, 210, 56)
+
+    # Conexiones
+    l.arista(cliente, puerta, f"{flecha}strokeColor=#222222;exitX=0.5;exitY=0;entryX=0;entryY=0.5;edgeStyle=orthogonalEdgeStyle;")
+    l.vertice("<b>HTTP / REST</b><br>(JSON) · puerto 8080", "text;html=1;align=left;fontSize=12;", 140, 190, 150, 40)
+    for origen in (ids_api[3], trabajadores, preparar):
+        l.arista(origen, db, f"{flecha}strokeColor={ROJO};strokeWidth=1.5;exitX=1;exitY=0.5;entryX=0;entryY=0.5;edgeStyle=orthogonalEdgeStyle;")
+    l.vertice("<b>TCP 5432</b><br><font style=\"font-size:10px\">host = \"db\"</font>",
+              f"text;html=1;align=center;fontSize=12;fontColor={ROJO};fillColor=#FAFAFA;", 978, 330, 76, 40)
+    l.arista(grafo, neo, f"{flecha}strokeColor=#2E6B4F;exitX=1;exitY=0.5;entryX=0;entryY=0.5;edgeStyle=orthogonalEdgeStyle;")
+    l.vertice("<b>Bolt 7687</b>", "text;html=1;align=center;fontSize=12;fontColor=#2E6B4F;fillColor=#FAFAFA;", 976, 560, 80, 24)
+
+    # Servicios externos
+    l.vertice("<b>Fuera de Docker</b><br><font style=\"font-size:11px\">IA (Groq, Gemini): solo lee el texto<br>"
+              "Fuentes oficiales (DANE, BanRep, Policía)<br>Medios (RSS, GDELT)</font>",
+              f"{caja}dashed=1;fillColor=#FFFFFF;strokeColor=#6B7785;fontSize=12;", 40, 600, 220, 110)
+    nota(l, "<b>Puntos clave</b><br>· El cliente solo habla con <b>puerta</b> (Nginx, puerto 8080); los servicios y las bases no "
+            "se ven desde fuera.<br>· Los puertos 5433 (PostgreSQL) y 7474/7687 (Neo4j) solo escuchan en el propio computador, "
+            "para pgAdmin, Neo4j Browser y las pruebas; la aplicación nunca los usa.<br>· El modelo y la lógica se cargan con "
+            "scripts SQL numerados (contenedor preparar). Los volúmenes guardan los datos al reiniciar o recrear los contenedores.",
+         40, 860, 1660, 4)
+    return l
+
+
 # =============================================================================
 
 
@@ -866,10 +968,16 @@ def exportar_png(ruta: Path) -> None:
 
 
 def main() -> int:
+    if sys.argv[1:] == ["arquitectura"]:  # solo el diagrama de arquitectura (no necesita la base)
+        ruta = guardar(arquitectura(), "ARQ_1_arquitectura")
+        print(ruta.name)
+        exportar_png(ruta)
+        return 0
     sys.path.insert(0, str(CARPETA.parent / "src"))
     from app.db import connect
 
     rutas = [
+        guardar(arquitectura(), "ARQ_1_arquitectura"),
         guardar(mer_red_social(), "MER_1_red_social_y_temas"),
         guardar(mer_verificacion(), "MER_2_verificacion_e_ia"),
         guardar(mer_oficial(), "MER_3_datos_oficiales"),

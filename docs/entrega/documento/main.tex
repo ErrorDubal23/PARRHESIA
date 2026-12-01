@@ -1,0 +1,451 @@
+% =============================================================================
+% Parrhesia - Documento del Proyecto Final de Bases de Datos (máx. 5 páginas sin la portada)
+% Misma plantilla que WheelsOn. Compilar con XeLaTeX o Tectonic:  tectonic main.tex
+% =============================================================================
+\documentclass[10pt, a4paper]{article}
+
+% ----------------------------------------------------------------- paquetes
+\usepackage{fontspec}
+\usepackage[spanish, es-noshorthands, es-tabla]{babel}
+\usepackage[margin=2.1cm, headheight=16pt, headsep=14pt]{geometry}
+\usepackage[table]{xcolor}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{ragged2e}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, calc}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+% ----------------------------------------------------------------- fuentes
+\setmainfont{texgyrepagella}[
+  Extension = .otf,
+  UprightFont = *-regular,
+  BoldFont = *-bold,
+  ItalicFont = *-italic,
+  BoldItalicFont = *-bolditalic]
+\setmonofont{Inconsolatazi4}[
+  Extension = .otf,
+  UprightFont = *-Regular,
+  BoldFont = *-Bold,
+  Scale = 0.92]
+
+% ----------------------------------------------------------------- colores
+\definecolor{azul}      {RGB}{20, 48, 89}
+\definecolor{azulmedio} {RGB}{41, 88, 150}
+\definecolor{azulclaro} {RGB}{152, 180, 216}
+\definecolor{azulfondo} {RGB}{236, 242, 250}
+\definecolor{azulfila}  {RGB}{245, 248, 252}
+\definecolor{tinta}     {RGB}{33, 37, 43}
+\definecolor{gris}      {RGB}{100, 108, 120}
+\definecolor{borde}     {RGB}{205, 216, 230}
+\definecolor{verdeg}    {RGB}{46, 107, 79}
+\definecolor{verdefondo}{RGB}{234, 245, 234}
+\definecolor{rojo}      {RGB}{176, 0, 42}
+\definecolor{ocre}      {RGB}{184, 134, 11}
+\definecolor{ocrefondo} {RGB}{255, 244, 214}
+
+\color{tinta}
+
+% ----------------------------------------------------------------- encabezado
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\textcolor{azul}{\small\textbf{Parrhesia}}}
+\fancyhead[R]{\textcolor{azul}{\small\textbf{Bases de Datos --- Proyecto Final}}}
+\fancyfoot[C]{\textcolor{gris}{\small\thepage}}
+\renewcommand{\headrulewidth}{0.8pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{azul}\leaders\hrule height \headrulewidth\hfill}}
+
+% ----------------------------------------------------------------- títulos
+\titleformat{\section}
+  {\large\bfseries\color{azul}}{\thesection.}{0.6em}{}
+  [\vspace{-0.6em}\textcolor{azul}{\rule{\linewidth}{0.7pt}}]
+\titleformat{\subsection}
+  {\normalsize\bfseries\color{tinta}}{\thesubsection.}{0.5em}{}
+\titlespacing*{\section}{0pt}{0.9em}{0.5em}
+\titlespacing*{\subsection}{0pt}{0.6em}{0.25em}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.4em}
+\linespread{1.04}
+\setlist{itemsep=0.1em, topsep=0.15em, leftmargin=1.2em}
+
+\captionsetup{font=small, labelfont={bf,color=azul}, labelsep=period, skip=4pt}
+\captionsetup[table]{position=top}
+\setlength{\intextsep}{6pt}
+\setlength{\textfloatsep}{8pt}
+
+% ----------------------------------------------------------------- tablas
+\newcolumntype{L}{>{\RaggedRight\arraybackslash}X}
+\newcolumntype{P}[1]{>{\RaggedRight\arraybackslash}p{#1}}
+\newcommand{\cabecera}{\rowcolor{azul}}
+\newcommand{\h}[1]{\textcolor{white}{\textbf{#1}}}
+\renewcommand{\arraystretch}{1.18}
+\newcommand{\cod}[1]{\texttt{\detokenize{#1}}}
+\urlstyle{tt}
+\newcommand{\ruta}[1]{\url{#1}}
+\newcommand{\largo}[2]{\cod{#1}\newline\cod{#2}}
+
+% ----------------------------------------------------------------- tikz
+\tikzset{
+  ent/.style={draw=azul, fill=azulfondo, rounded corners=4pt, line width=0.8pt,
+    minimum width=2.55cm, minimum height=0.8cm, font=\small\bfseries\color{azul}, align=center},
+  entv/.style={ent, draw=verdeg, fill=verdefondo, font=\small\bfseries\color{verdeg}},
+  ento/.style={ent, draw=ocre, fill=ocrefondo, font=\small\bfseries\color{ocre!70!black}},
+  lin/.style={line width=0.7pt, color=azulmedio},
+  et/.style={font=\scriptsize\ttfamily, fill=white, inner sep=1.2pt, text=tinta, align=center},
+}
+
+\begin{document}
+
+% ----------------------------------------------------------------- portada
+\begin{titlepage}
+  \newgeometry{margin=2.6cm}
+  \pagecolor{azul}
+  \color{white}
+  \setlength{\parindent}{0pt}
+  {\small\bfseries\scshape Proyecto Final --- Bases de Datos}\\[0.25cm]
+  \textcolor{azulclaro}{\rule{\linewidth}{0.5pt}}
+
+  \vspace{3.2cm}
+  {\fontsize{50}{54}\selectfont\bfseries Parrhesia}\\[0.5cm]
+  {\Large Una red social con el dato oficial al lado}
+
+  \vspace{0.8cm}
+  \textcolor{azulclaro}{\rule{\linewidth}{0.5pt}}\\[0.3cm]
+  \begin{minipage}{0.84\linewidth}
+    \large\color{azulfondo}
+    Diseño e implementación de una red social colombiana en la que cada publicación que cita
+    una cifra pública queda unida al dato oficial completo. PostgreSQL con funciones,
+    procedimientos, vistas y triggers; Neo4j para la red; microservicios en contenedores.
+  \end{minipage}
+
+  \vfill
+  \begin{tabular}{@{}l@{\hspace{1.2cm}}l@{}}
+    Dubal Antonio Aguilar Torres & 200207378 \\
+    Carlos Miguel Calabria Patiño & 200209929 \\
+    Angelo David de Leon Caneda & 200205958 \\
+    Mateo José Cisneros Galeano & 200205979 \\
+    Luis Angel Cuellar Ballesteros & 200163979 \\
+  \end{tabular}
+
+  \vspace{1.6cm}
+  \begin{center}
+    {\bfseries Docente:}\\[0.15cm]
+    Wilson Manuel Estrada Bernal\\[1.2cm]
+    Ingeniería de Sistemas\\
+    Universidad del Norte\\
+    Barranquilla, Colombia\\[0.3cm]
+    Diciembre de 2026
+  \end{center}
+  \restoregeometry
+\end{titlepage}
+\nopagecolor
+\color{tinta}
+\setcounter{page}{1}
+
+% =============================================================================
+\section{El problema y el alcance}
+% =============================================================================
+
+En las redes sociales circulan cifras públicas (inflación, desempleo, homicidios) sin su fuente
+ni su contexto: un dato cierto pero de otro periodo, una variación presentada como nivel, una
+cifra provisional. Quien lee no tiene cómo comprobarlo sin salir a buscar la serie oficial.
+
+\textbf{Parrhesia} es una red social colombiana en la que cualquiera publica su opinión y en la que
+cada publicación que cita una de \textbf{8 cifras públicas} queda unida automáticamente al dato
+oficial completo. El sistema no dice ``verdadero'' o ``falso'': dice si la conclusión
+\emph{se sostiene}, \emph{se debilita}, \emph{se invierte} o si \emph{no hay dato comparable}, con la
+misma regla para todos. Las opiniones no se verifican, y ningún número sale de la aplicación si no
+está en una fuente oficial registrada.
+
+Alcance de la versión 1: (1) red social: cuentas, publicaciones, respuestas, compartidas,
+reacciones, etiquetas, seguimientos y comunidades públicas y privadas; (2) verificación automática de
+cifras; (3) temas del día de varios medios y tendencias; (4) figuras públicas con sus declaraciones;
+(5) datos oficiales del DANE, el Banco de la República y la Policía con su archivo original.
+
+La regla de diseño principal es que \textbf{la base de datos decide}: la IA solo lee el texto de la
+publicación y extrae la cifra; los valores oficiales, la comparación y la conclusión salen de
+PostgreSQL y de reglas fijas, y un trigger rechaza cualquier explicación que cite un número que no
+esté en la evidencia.
+
+% =============================================================================
+\section{Modelo de datos}
+% =============================================================================
+
+El modelo tiene \textbf{68 tablas} en 5 esquemas de PostgreSQL, uno por microservicio:
+\cod{social} (24), \cod{verificacion} (18), \cod{oficial} (15), \cod{temas} (8) e \cod{ia} (3), con
+71 llaves foráneas y 159 restricciones \cod{CHECK} con nombre. La Figura~\ref{fig:er} muestra las
+entidades centrales; el MER completo (notación de Chen) y el modelo relacional de cada esquema están
+en la carpeta \cod{diagramas/} del repositorio.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.93, transform shape]
+  % fila 1
+  \node[ent] (com) at (0,0) {Comunidad};
+  \node[ent] (eti) at (4.6,0) {Etiqueta};
+  \node[ent] (fig) at (9.2,0) {Figura pública};
+  \node[ent] (dec) at (13.8,0) {Declaración};
+  % fila 2
+  \node[ent] (usu) at (0,-2.4) {Usuario};
+  \node[ent] (pub) at (4.6,-2.4) {Publicación};
+  \node[ento] (afi) at (9.2,-2.4) {Afirmación};
+  % fila 3
+  \node[entv] (tem) at (0,-4.8) {Tema del día};
+  \node[entv] (dre) at (4.6,-4.8) {Declaración\\[-2pt]reportada};
+  \node[ento] (ver) at (9.2,-4.8) {Verificación};
+  \node[ent, draw=rojo, fill=red!4, text=rojo] (obs) at (13.8,-4.8) {Observación};
+  % fila 4
+  \node[entv] (med) at (0,-7.0) {Medio};
+  \node[entv] (art) at (4.6,-7.0) {Artículo};
+  \node[ent, draw=rojo, fill=red!4, text=rojo] (ind) at (9.2,-7.0) {Indicador};
+  \node[ent, draw=rojo, fill=red!4, text=rojo] (ser) at (13.8,-7.0) {Serie};
+  \node[ent, draw=rojo, fill=red!4, text=rojo] (fue) at (13.8,-2.4) {Fuente};
+
+  \draw[lin] (usu) -- node[et] {escribe\\1:N} (pub);
+  \path (usu) edge[lin, out=200, in=160, looseness=5] node[et, left=1pt] {sigue\\N:M} (usu);
+  \draw[lin] (usu) -- node[et] {integra\\N:M} (com);
+  \draw[lin] (com) -- node[et, pos=0.42] {contiene\\1:N} (pub);
+  \draw[lin] (pub) -- node[et] {N:M} (eti);
+  \path (pub) edge[lin, out=-60, in=-120, looseness=4] node[et, below=1pt] {responde / comparte · 1:N} (pub);
+  \draw[lin] (pub) -- node[et, pos=0.4] {menciona\\N:M} (fig);
+  \draw[lin] (fig) -- node[et] {dice\\1:N} (dec);
+  \draw[lin] (pub) -- node[et] {cita\\1:N} (afi);
+  \draw[lin] (dec) -- node[et, pos=0.45] {1:N} (afi);
+  \draw[lin] (dre) -- node[et, pos=0.45] {1:N} (afi);
+  \draw[lin] (afi) -- node[et] {versiones\\1:N} (ver);
+  \draw[lin] (ver) -- node[et] {evidencia\\N:M} (obs);
+  \draw[lin] (obs) -- node[et] {N:1} (ser);
+  \draw[lin] (ser) -- node[et] {mide\\N:1} (ind);
+  \draw[lin] (ser.north east) .. controls +(1.3,1) and +(1.3,-1) .. node[et, right=1pt] {produce\\y publica} (fue.south east);
+  \draw[lin] (med) -- node[et] {publica\\1:N} (art);
+  \draw[lin] (art) -- node[et] {agrupa\\N:M} (tem);
+  \draw[lin] (art) -- node[et] {cita\\1:N} (dre);
+  \draw[lin, dashed] (usu.south east) .. controls +(0.9,-0.9) and +(-0.9,-0.9) .. node[et, below=1pt] {reacciona N:M} (pub.south west);
+\end{tikzpicture}
+\caption{Entidades centrales. Azul: red social (\cod{social}); verde: temas del día (\cod{temas}); ocre:
+verificación (\cod{verificacion}); rojo: datos oficiales (\cod{oficial}).}
+\label{fig:er}
+\end{figure}
+
+\textbf{Normalización (3FN).} Cada tabla tiene una llave primaria simple o compuesta y cada atributo
+depende solo de ella: las relaciones N:M son tablas propias (\cod{seguimiento}, \cod{reaccion},
+\cod{integrante}, \cod{publicacion_etiqueta}, \cod{evidencia}, \cod{tema_articulo}), los catálogos
+(\cod{indicador}, \cod{fuente}, \cod{motivo_sin_dato}, \cod{prueba_robustez}) se referencian por
+llave y nunca se repiten como texto, y los valores enumerados se validan con \cod{CHECK}. Las únicas
+redundancias son a propósito y las mantienen triggers: los contadores de una publicación
+(\cod{total_reacciones}…) y de una comunidad (\cod{total_integrantes}), para no contar filas en cada
+lectura del inicio.
+
+\textbf{Historial que no se reescribe.} 33 tablas son de \emph{solo inserción} y otras 6 no permiten borrar: un dato oficial
+corregido es una fila nueva con una \cod{secuencia} mayor, y una conclusión corregida es una versión
+nueva de la verificación. La vigente se elige con una regla fija.
+
+\subsection{Diccionario de datos}
+
+Cada una de las 473 columnas tiene su descripción guardada en la propia base (\cod{COMMENT ON COLUMN},
+migración 0040). El diccionario completo se genera desde la base en
+\ruta{docs/entrega/diccionario_datos.md}; la Tabla~\ref{tab:dic} muestra las tablas que sostienen la
+verificación.
+
+\begin{table}[H]
+\centering\footnotesize
+\caption{Diccionario de datos de tres tablas centrales (extracto).}
+\label{tab:dic}
+\rowcolors{2}{azulfila}{white}
+\begin{tabularx}{\linewidth}{@{}P{3.4cm} P{1.9cm} P{2.6cm} L@{}}
+\cabecera \h{Columna} & \h{Tipo} & \h{Restricción} & \h{Descripción} \\
+\multicolumn{4}{@{}l}{\cellcolor{azulfondo}\textbf{\cod{social.publicacion}} --- opinión de un usuario; no se edita ni se borra, solo se retira} \\
+\cod{id} & uuid & PK & Identificador \\
+\cod{autor_id} & uuid & FK → usuario & Quién la escribió \\
+\cod{texto} & text & CK 1–500 visibles & Texto de la opinión \\
+\cod{responde_a_id}, \cod{comparte_id} & uuid & FK → publicacion; CK a lo sumo una & Respuesta o compartida de otra publicación \\
+\cod{estado} & text & CK (visible, retirada\ldots) & Retirar es un cambio de estado validado por trigger \\
+\cod{total_reacciones} & integer & CK $\geq 0$ & Derivado: lo mantiene un trigger \\
+\cod{comunidad_id} & uuid & FK → comunidad & Comunidad donde se publicó (no cambia) \\
+\multicolumn{4}{@{}l}{\cellcolor{azulfondo}\textbf{\cod{verificacion.verificacion}} --- conclusión versionada; la vigente es la de mayor versión} \\
+\cod{afirmacion_id}, \cod{version} & uuid, int & FK; UQ juntas & Afirmación verificada y número de versión \\
+\cod{codigo_serie} & text & nulo si no hay dato & Serie oficial usada (trigger: existe y está aprobada) \\
+\cod{conclusion} & text & CK (4 valores) & se\_sostiene, se\_debilita, se\_invierte, sin\_dato\_comparable \\
+\cod{explicacion} & text & trigger diferido & No puede citar números ausentes de la evidencia \\
+\multicolumn{4}{@{}l}{\cellcolor{azulfondo}\textbf{\cod{oficial.observacion}} --- un valor oficial de un periodo; una corrección es una fila nueva} \\
+\cod{serie_id}, \cod{descarga_id} & uuid & FK & Serie y descarga de donde salió \\
+\cod{periodo}, \cod{territorio} & text & CK formato AAAA-MM & Periodo y territorio \\
+\cod{secuencia} & bigint & UQ & Para un periodo manda la mayor \\
+\cod{valor} & numeric & --- & Valor tal como lo publica la fuente \\
+\cod{estado} & text & CK (en\_cuarentena, aceptada) & Solo lo aceptado puede ser evidencia (trigger) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% =============================================================================
+\section{Arquitectura y contenedores}
+% =============================================================================
+
+\begin{figure}[H]
+\centering
+{\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.5pt}\fcolorbox{borde}{white}{\includegraphics[width=\linewidth]{img/arquitectura.png}}}
+\caption{Contenedores orquestados con docker-compose sobre una red interna de Docker.}
+\label{fig:arq}
+\end{figure}
+
+Todo corre con \cod{docker compose up -d} (Figura~\ref{fig:arq}). El cliente (navegador o Postman) solo
+habla con \textbf{puerta} (Nginx, puerto 8080), que entrega la página React y reenvía \cod{/api/*} a
+cuatro microservicios en FastAPI; otros tres trabajadores leen las colas. Los servicios se conectan a
+PostgreSQL por la red interna con \cod{host=db}, cada uno con \textbf{su propio rol} y permisos
+mínimos (6 roles \cod{svc_*}): el servicio social, por ejemplo, no puede escribir en las tablas de
+verificación. El contenedor \cod{preparar} aplica al arrancar las 41 migraciones SQL numeradas (tablas,
+funciones, procedimientos, vistas, triggers y permisos) y termina. Los volúmenes \cod{pgdata} y
+\cod{neo4jdata} conservan los datos al reiniciar o recrear los contenedores; la auditoría lo comprobó
+deteniendo cada contenedor y matando la base a la fuerza a mitad de escrituras.
+
+\textbf{Neo4j (NoSQL).} La red (quién sigue a quién, qué se comparte, quién integra qué comunidad) se
+consulta mejor como grafo: el inicio, las tendencias entre personas que no se siguen y las sugerencias
+son recorridos de dos o tres saltos. PostgreSQL sigue siendo la fuente de verdad: cada cambio escribe un
+evento en una tabla \emph{outbox} en la misma transacción (por trigger), y el servicio de grafo lo
+aplica en Neo4j con \cod{MERGE}. Si Neo4j se pierde, se reconstruye completo desde el outbox.
+
+% =============================================================================
+\section{Funciones, procedimientos, vistas y triggers}
+% =============================================================================
+
+La base tiene \textbf{66 funciones}, \textbf{55 procedimientos}, \textbf{6 vistas} (una materializada)
+y \textbf{104 triggers}. Cada uno tiene su propósito guardado en la base (\cod{COMMENT ON}, migración
+0041) y está justificado uno por uno en \ruta{docs/entrega/anexo_logica.md}; el código agrupado por
+tipo está en \cod{sql/01_schema.sql} a \cod{sql/05_triggers.sql}. Aquí se justifican los principales.
+
+\begin{table}[H]
+\centering\footnotesize
+\caption{Las seis vistas.}
+\rowcolors{2}{azulfila}{white}
+\begin{tabularx}{\linewidth}{@{}P{4.3cm} P{3.6cm} L@{}}
+\cabecera \h{Vista} & \h{Combina} & \h{Por qué} \\
+\cod{oficial.ultimo_dato_serie} & serie, indicador, observacion & Último periodo vigente y \emph{aceptado} de cada serie; antes la API tomaba el máximo de todas las filas, incluidas las de cuarentena \\
+\cod{social.perfil_publico} & usuario, seguimiento, publicacion & Perfil con sus conteos sin exponer correo ni clave: el servicio lee la vista, no la tabla \\
+\cod{social.actividad_comunidad} & comunidad, publicacion & Publicaciones y última actividad de cada comunidad para la lista \\
+\cod{social.equipo} & usuario, cambio\_rol & Quién es verificador o administrador y desde cuándo \\
+\cod{temas.cobertura_por_medio} & medio, articulo, tema, tema\_articulo & Qué tanto cubre cada medio los temas de la ventana actual \\
+\largo{verificacion.}{conclusiones_por_indicador}\newline\textbf{(materializada)} & afirmacion, verificacion & Conteo por conclusión e indicador. Recorre todas las verificaciones y se lee mucho más de lo que cambia: se guarda y un trigger la refresca (\cod{CONCURRENTLY}, con índice único) tras cada verificación \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering\footnotesize
+\caption{Procedimientos almacenados principales. Todos corren en una sola transacción: si una validación falla, no queda nada a medias.}
+\rowcolors{2}{azulfila}{white}
+\begin{tabularx}{\linewidth}{@{}P{4.3cm} L@{}}
+\cabecera \h{Procedimiento} & \h{Qué hace junto y por qué en la base} \\
+\cod{social.publicar} & Publicación, etiquetas, menciones, contadores de la original y eventos del outbox. Sin transacción quedaría una publicación sin sus etiquetas o un evento de algo que no existe \\
+\cod{social.reaccionar} & Una reacción por persona; bloquea la publicación (\cod{FOR NO KEY UPDATE}) para que 12 reacciones simultáneas no choquen \\
+\largo{verificacion.}{registrar_verificacion} & Versión, evidencia, pruebas y estado de la afirmación; los triggers diferidos revisan evidencia y cifras al confirmar \\
+\largo{verificacion.}{registrar_afirmaciones_consenso} & Compara dos lecturas de la IA hechas por proveedores distintos y guarda las cifras; si difieren, quedan para revisión humana \\
+\cod{social.asignar_rol} & Cambia el rol con motivo y bitácora; nunca deja la red sin administrador \\
+\cod{social.crear_comunidad} & Crea la comunidad y hace administrador a quien la crea \\
+\cod{temas.registrar_temas} & Guarda los temas que agrupó la IA; los conteos y el orden los calcula la base \\
+\cod{ia.registrar_intento} & Intento, estado del trabajo y pausa de la cuenta del proveedor si alcanzó su límite \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering\footnotesize
+\caption{Funciones principales.}
+\rowcolors{2}{azulfila}{white}
+\begin{tabularx}{\linewidth}{@{}P{4.3cm} L@{}}
+\cabecera \h{Función} & \h{Por qué} \\
+\largo{oficial.}{observaciones_vigentes} & El dato oficial vigente de una serie: por periodo manda la secuencia mayor y solo si está aceptada. \cod{SECURITY DEFINER}: verificación la usa sin permiso sobre las tablas oficiales \\
+\largo{verificacion.}{cifras_permitidas} & Los únicos números que una explicación puede citar (evidencia, lo dicho y los periodos) \\
+\cod{util.cifras_en_texto} & Lee números en formato colombiano (1.234,5); la usan el filtro previo y varios \cod{CHECK} \\
+\cod{social.hilo} & Conversación completa con una consulta recursiva (\cod{WITH RECURSIVE}) \\
+\largo{social.}{puede_ver_publicacion} & Decide en la base quién ve una publicación de una comunidad privada \\
+\largo{verificacion.}{estado_publicacion} & Pendiente, lista o requiere revisión, para la página \\
+\cod{ia.tomar_trabajo} & Toma el siguiente trabajo de la cola con \cod{FOR UPDATE SKIP LOCKED}: dos trabajadores nunca pagan el mismo \\
+\cod{social.buscar_usuarios} & Búsqueda por parecido con trigramas (\cod{pg_trgm}) e índices GIN \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering\footnotesize
+\caption{Los 104 triggers, agrupados por propósito.}
+\rowcolors{2}{azulfila}{white}
+\begin{tabularx}{\linewidth}{@{}P{3.9cm} r L@{}}
+\cabecera \h{Propósito} & \h{\#} & \h{Ejemplo y por qué} \\
+Auditoría: solo inserción o sin borrado & 39 & \cod{observacion_solo_insercion}: el historial oficial y las conclusiones no se pueden reescribir \\
+Actualización automática & 13 & \cod{publicacion_actualizado}: pone \cod{actualizado_en} \\
+Outbox hacia Neo4j & 15 & \cod{publicacion_salida}: el evento se escribe en la misma transacción que el cambio \\
+Avisos (\cod{pg_notify}) & 4 & \cod{evento_salida_aviso}: despierta al servicio de grafo sin que pregunte \\
+Máquinas de estados & 6 & \cod{publicacion_transicion}: solo pasos válidos (visible → retirada) \\
+Campos que no cambian & 6 & \cod{publicacion_cambios_permitidos}: el texto publicado no se edita \\
+Reglas de negocio & 8 & \cod{usuario_conserva_un_admin}, \cod{rol_solo_por_procedimiento}, \cod{publicacion_en_comunidad} \\
+Integridad entre esquemas & 4 & \cod{evidencia_observacion_aceptada}: no hay FK entre esquemas de servicios distintos \\
+Diferidos (al confirmar) & 3 & \cod{explicacion_cifras_respaldadas}: rechaza números que no están en la evidencia \\
+Derivados y contadores & 4 & \cod{reaccion_contadores}; \cod{verificacion_refresca_conclusiones} (vista materializada) \\
+Huellas & 2 & \cod{articulo_huella}: el mismo artículo no se guarda dos veces \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Datos de prueba y comprobación.} \cod{sql/06_seed.sql} carga una red mínima en SQL puro llamando a
+los procedimientos, y \cod{db/semillas/demo.py} carga la demostración completa (44 personas, 410
+publicaciones) por el mismo camino; los datos oficiales (2.173 observaciones de 8 series aprobadas) los
+traen los conectores. La API se demuestra con la colección de Postman de \cod{docs/entrega/}, un recorrido
+CRUD de 14 peticiones. 500 pruebas automáticas intentan romper cada regla y esperan el error de la base.
+
+% =============================================================================
+\section{Cumplimiento del enunciado}
+% =============================================================================
+
+\begin{table}[H]
+\centering\footnotesize
+\rowcolors{2}{azulfila}{white}
+\begin{tabularx}{\linewidth}{@{}P{3.3cm} P{3.4cm} L@{}}
+\cabecera \h{Requisito} & \h{Mínimo} & \h{En Parrhesia} \\
+Modelo de datos & 6 tablas en 3FN y diagrama & 68 tablas en 3FN; MER, MR y diccionario (Sección 2, \ruta{diagramas/}) \\
+Contenedores & BD en Docker; docker-compose & 13 servicios en docker-compose (12 quedan corriendo); aplicación y base en una red interna; volúmenes \\
+API / microservicios & 1 API REST o 2+ microservicios con CRUD & 6 microservicios; 52 GET, 21 POST, 10 PUT, 3 PATCH y 7 DELETE \\
+Funciones & 2 & 66 (y 39 funciones de trigger) \\
+Procedimientos & 2, con transacciones & 55, cada uno en una transacción \\
+Vistas & 2, una de varias tablas & 6, todas combinan varias tablas; una materializada \\
+Triggers & 2 con propósito & 104: auditoría, validaciones, actualización automática, outbox \\
+Datos de prueba & scripts de carga & \ruta{sql/06_seed.sql} y \ruta{db/semillas/demo.py} \\
+NoSQL (valorado) & justificado & Neo4j para la red, alimentado desde PostgreSQL (Sección 3) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+El repositorio sigue la estructura sugerida: \ruta{docker-compose.yml}, \ruta{README.md} (cómo correrlo en
+Windows y Mac), \ruta{Dockerfile}, el código en \ruta{src/} y \ruta{web/}, los scripts SQL en
+\ruta{db/migrations/} (fuente de verdad) y agrupados por tipo en \ruta{sql/}, y los diagramas en
+\ruta{diagramas/}.
+
+% =============================================================================
+\section{Conclusiones y lecciones aprendidas}
+% =============================================================================
+
+\begin{itemize}
+  \item \textbf{Las reglas importantes van en la base.} Que una explicación no cite números ajenos a la
+    evidencia, que el historial no se reescriba o que siempre haya un administrador lo garantizan
+    triggers y restricciones: ningún servicio, ni uno con un error, puede saltárselas.
+  \item \textbf{Las transacciones también se diseñan.} La auditoría encontró que doce reacciones
+    simultáneas a la misma publicación chocaban en un bloqueo mutuo; se corrigió tomando el bloqueo
+    correcto desde el inicio del procedimiento (migración 0037).
+  \item \textbf{Dos motores, una fuente de verdad.} El outbox evita las transacciones distribuidas: Neo4j
+    puede caerse o borrarse y se reconstruye igual desde PostgreSQL.
+  \item \textbf{Probar es intentar romper.} Cada regla tiene una prueba que la ataca y espera el error de
+    la base; así apareció, por ejemplo, que se podía reaccionar a una publicación de una comunidad
+    privada conociendo su identificador (corregido en la migración 0038).
+  \item \textbf{Las vistas ordenan la lectura.} Pasar a vistas consultas que los servicios repetían corrigió
+    de paso un error (el último periodo contaba datos en cuarentena) y dejó cada lectura con su permiso.
+\end{itemize}
+
+\end{document}

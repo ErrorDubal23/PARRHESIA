@@ -1,0 +1,362 @@
+{
+  "info": {
+    "name": "Parrhesia · demo de la API (CRUD)",
+    "description": "Recorrido CRUD completo por la puerta de entrada (Nginx, puerto 8080). Antes de empezar, en la pestaña Variables de la colección pon `clave` (la contraseña de la cuenta de la demo, o `semilla2026` si usas una cuenta de sql/06_seed.sql). Corre las peticiones en orden: 1 abre la sesión (Postman guarda la cookie sola) y las siguientes la usan. Las escrituras llevan el encabezado X-Parrhesia: 1 (protección contra CSRF). El cliente nunca toca la base: cada petición llega a un microservicio, que llama a un procedimiento, función o vista de PostgreSQL.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base",
+      "value": "http://localhost:8080/api"
+    },
+    {
+      "key": "correo",
+      "value": "manuela_cardenas@demo.parrhesia.local"
+    },
+    {
+      "key": "clave",
+      "value": ""
+    },
+    {
+      "key": "usuario",
+      "value": "manuela_cardenas"
+    },
+    {
+      "key": "publicacion_id",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "1 · Iniciar sesión (POST)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Parrhesia",
+            "value": "1"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"correo\": \"{{correo}}\",\n  \"clave\": \"{{clave}}\"\n}"
+        },
+        "url": "{{base}}/social/v1/sesiones",
+        "description": "Verifica la contraseña (argon2id) y crea la sesión con el procedimiento social.iniciar_sesion. Responde con una cookie HttpOnly."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Sesión iniciada', () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "2 · Mi perfil (GET)",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/social/v1/yo",
+        "description": "Lee la cuenta de la sesión."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('200', () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "3 · Crear publicación (POST · Create)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Parrhesia",
+            "value": "1"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"texto\": \"Probando la API de Parrhesia desde Postman. #DatosAbiertos\"\n}"
+        },
+        "url": "{{base}}/social/v1/publicaciones",
+        "description": "Procedimiento social.publicar: en una sola transacción guarda la publicación, extrae la etiqueta, y por triggers actualiza contadores y escribe el evento en el outbox (que copia la publicación a Neo4j)."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Creada', () => pm.response.to.have.status(201));",
+              "pm.collectionVariables.set('publicacion_id', pm.response.json().id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "4 · Leer la publicación (GET · Read)",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/social/v1/publicaciones/{{publicacion_id}}",
+        "description": "La lectura respeta la privacidad decidida en la base (social.puede_ver_publicacion)."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('200', () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "5 · Reaccionar (PUT · Update)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Parrhesia",
+            "value": "1"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"tipo\": \"util\"\n}"
+        },
+        "url": "{{base}}/social/v1/publicaciones/{{publicacion_id}}/reacciones/yo",
+        "description": "Procedimiento social.reaccionar. El trigger reaccion_contadores sube total_reacciones; repetir la petición no duplica (una reacción por persona)."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('2xx', () => pm.expect(pm.response.code).to.be.within(200, 299));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "6 · Editar mi perfil (PATCH · Update)",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Parrhesia",
+            "value": "1"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"biografia\": \"Leo las cifras con su fuente al lado.\"\n}"
+        },
+        "url": "{{base}}/social/v1/yo",
+        "description": "Procedimiento social.actualizar_perfil. El id sale de la sesión, nunca del cuerpo."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('2xx', () => pm.expect(pm.response.code).to.be.within(200, 299));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "7 · Perfil público (GET · vista social.perfil_publico)",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/social/v1/usuarios/{{usuario}}",
+        "description": "Los conteos (seguidores, seguidos, publicaciones) salen de la vista social.perfil_publico."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('200', () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "8 · Comunidades (GET · vista social.actividad_comunidad)",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/social/v1/comunidades",
+        "description": "Integrantes, publicaciones y última actividad de cada comunidad, desde la vista social.actividad_comunidad."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('200', () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "9 · Datos oficiales (GET · vista oficial.ultimo_dato_serie)",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/oficial/v1/series",
+        "description": "Series aprobadas con su último dato vigente y aceptado (vista oficial.ultimo_dato_serie y función oficial.observaciones_vigentes)."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('200', () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "10 · Conclusiones por indicador (GET · vista materializada)",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/verificacion/v1/conclusiones-por-indicador",
+        "description": "Vista materializada verificacion.conclusiones_por_indicador, refrescada por trigger después de cada verificación."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('200', () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "11 · Quitar la reacción (DELETE)",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "X-Parrhesia",
+            "value": "1"
+          }
+        ],
+        "url": "{{base}}/social/v1/publicaciones/{{publicacion_id}}/reacciones/yo",
+        "description": "Procedimiento social.quitar_reaccion; el trigger baja el contador."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('2xx', () => pm.expect(pm.response.code).to.be.within(200, 299));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "12 · Retirar la publicación (DELETE · Delete)",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "X-Parrhesia",
+            "value": "1"
+          }
+        ],
+        "url": "{{base}}/social/v1/publicaciones/{{publicacion_id}}",
+        "description": "Procedimiento social.retirar_publicacion. Borrado lógico: la fila queda con estado retirada_por_autor (el trigger publicacion_sin_borrado impide el DELETE físico, para no perder el historial) y deja de mostrarse."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('2xx', () => pm.expect(pm.response.code).to.be.within(200, 299));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "13 · Comprobar que quedó retirada (GET)",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/social/v1/publicaciones/{{publicacion_id}}",
+        "description": "La fila sigue en la base (historial), pero la API ya no muestra su texto: estado retirada_por_autor y texto vacío. Así las respuestas de otras personas no quedan huérfanas."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Retirada y sin texto', () => {",
+              "  const p = pm.response.json();",
+              "  pm.expect(p.estado).to.eql('retirada_por_autor');",
+              "  pm.expect(p.texto).to.eql(null);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "14 · Cerrar sesión (DELETE)",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "X-Parrhesia",
+            "value": "1"
+          }
+        ],
+        "url": "{{base}}/social/v1/sesiones/actual",
+        "description": "Procedimiento social.cerrar_sesion: la sesión queda revocada en la base."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('2xx', () => pm.expect(pm.response.code).to.be.within(200, 299));"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

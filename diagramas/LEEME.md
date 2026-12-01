@@ -4,6 +4,7 @@ MER en notación de Chen y modelo relacional (MR), en `.drawio` (se abren y edit
 
 | Archivo | Qué muestra |
 |---|---|
+| `ARQ_1_arquitectura` | Contenedores, red interna de Docker, puertos, roles y volúmenes (como la figura 1 del enunciado) |
 | `MER_1_red_social_y_temas` | Usuarios, publicaciones, seguimientos, reacciones, etiquetas, tendencias, figuras públicas, declaraciones, y los temas del día (medios, artículos, temas, declaraciones reportadas) |
 | `MER_2_verificacion_e_ia` | Afirmaciones, verificaciones, evidencia, pruebas de robustez, revisiones, palabras clave y la cola de IA. Las entidades con borde punteado vienen de otros MER |
 | `MER_3_datos_oficiales` | Fuentes, indicadores, series, descargas, observaciones, contrastes y alertas |
