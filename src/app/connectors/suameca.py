@@ -143,13 +143,23 @@ def _timestamp(point: object) -> datetime:
     ms = point[0]
     if not isinstance(ms, int) or isinstance(ms, bool):
         raise ShapeError(f"timestamp is not an integer: {ms!r}")
-    stamp = datetime.fromtimestamp(ms / 1000, tz=BOGOTA)
+    stamp = _from_epoch_ms(ms, BOGOTA)
     if _is_midnight(stamp):
         return stamp
-    dst_stamp = datetime.fromtimestamp(ms / 1000, tz=BOGOTA_DST)
+    dst_stamp = _from_epoch_ms(ms, BOGOTA_DST)
     if _is_midnight(dst_stamp) and dst_stamp.year in DST_YEARS:
         return dst_stamp
     raise ShapeError(f"timestamp is not midnight in Bogotá: {stamp.isoformat()}")
+
+
+EPOCH = datetime(1970, 1, 1, tzinfo=UTC)
+
+
+def _from_epoch_ms(ms: int, zone: timezone) -> datetime:
+    """Milliseconds since 1970 as a date in `zone`. Not datetime.fromtimestamp: on Windows it rejects dates before
+    1970 (OSError: [Errno 22]), and SUAMECA series start decades earlier. Adding a timedelta works on every system
+    and keeps the milliseconds exact (no division into a float)."""
+    return (EPOCH + timedelta(milliseconds=ms)).astimezone(zone)
 
 
 def _is_midnight(stamp: datetime) -> bool:

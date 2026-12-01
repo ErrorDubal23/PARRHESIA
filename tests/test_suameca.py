@@ -123,3 +123,17 @@ def test_empty_or_non_json_body_stops(connector, fake_suameca, ficha, body):
     f = ficha("inflation_annual_national")
     with pytest.raises(ShapeError):
         connector.parse(connector.fetch(f), f)
+
+
+
+def test_dates_before_1970_do_not_use_fromtimestamp():
+    # Regresión (1 dic 2026): en Windows datetime.fromtimestamp rechaza fechas anteriores a 1970 (OSError 22) y
+    # la carga de datos oficiales fallaba. La conversión ahora suma los milisegundos a 1970-01-01.
+    from datetime import datetime
+    from pathlib import Path
+    from app.connectors.suameca import BOGOTA, _from_epoch_ms
+    julio_1955 = datetime(1955, 7, 1, tzinfo=BOGOTA)
+    ms = -457_729_200_000                      # 1955-07-01 00:00 en Bogotá, en milisegundos desde 1970
+    assert _from_epoch_ms(ms, BOGOTA) == julio_1955
+    codigo = (Path(__file__).resolve().parents[1] / "src/app/connectors/suameca.py").read_text(encoding="utf-8")
+    assert "datetime.fromtimestamp(" not in codigo
