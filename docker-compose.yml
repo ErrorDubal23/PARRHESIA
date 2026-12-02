@@ -7,7 +7,7 @@
 #
 # Persistencia: los datos viven en los volúmenes "pgdata", "neo4jdata" y "fotos", fuera de los
 # contenedores. `docker compose down` y `up` los conservan; solo `down -v` los borra.
-# Resistencia: si se detiene un servicio, los demás siguen (ver docs/diseno/09_docker.md),
+# Resistencia: si se detiene un servicio, los demás siguen (ver documentacion/diseno/09_docker.md),
 # y con "restart: unless-stopped" todo vuelve a arrancar solo después de un reinicio.
 # Los puertos de las bases solo escuchan en 127.0.0.1: no se alcanzan desde la red.
 

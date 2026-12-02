@@ -2,7 +2,7 @@
 
     uv run python evaluacion/evaluar.py [--conjunto v1|control] [--base http://127.0.0.1:8080] [--etiqueta linea_base]
 
-Conjuntos: v1 (las 30 afirmaciones de docs/PROYECTO.md) y control (10 afirmaciones nuevas, escritas después
+Conjuntos: v1 (las 30 afirmaciones de documentacion/PROYECTO.md) y control (10 afirmaciones nuevas, escritas después
 de las correcciones de la v1 y antes de correrlas, para saber si el sistema mejoró o solo se ajustó a la v1).
 
 Corre de punta a punta como lo haría una persona: crea una cuenta de un solo uso, publica cada

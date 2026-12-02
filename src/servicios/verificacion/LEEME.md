@@ -1,6 +1,6 @@
 # Servicio de verificación
 
-De un texto publicado a una verificación con evidencia oficial. Reglas: `docs/diseno/08_motor_de_reglas.md`.
+De un texto publicado a una verificación con evidencia oficial. Reglas: `documentacion/diseno/08_motor_de_reglas.md`.
 
 | Archivo | Qué hace |
 |---|---|

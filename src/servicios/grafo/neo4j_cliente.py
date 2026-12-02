@@ -12,7 +12,7 @@ logging.getLogger("httpx").setLevel(logging.WARNING)
 
 from servicios.comun.configuracion import obligatoria, variable
 
-# Restricciones e índices (docs/diseno/04_modelo_grafo.md). IF NOT EXISTS: se pueden correr siempre.
+# Restricciones e índices (documentacion/diseno/04_modelo_grafo.md). IF NOT EXISTS: se pueden correr siempre.
 RESTRICCIONES = (
     "CREATE CONSTRAINT usuario_id IF NOT EXISTS FOR (u:Usuario) REQUIRE u.id IS UNIQUE",
     "CREATE CONSTRAINT publicacion_id IF NOT EXISTS FOR (p:Publicacion) REQUIRE p.id IS UNIQUE",

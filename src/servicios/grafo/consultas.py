@@ -1,4 +1,4 @@
-"""Las consultas que justifican el grafo (docs/diseno/04_modelo_grafo.md): red, tendencias y descubrimiento."""
+"""Las consultas que justifican el grafo (documentacion/diseno/04_modelo_grafo.md): red, tendencias y descubrimiento."""
 
 from __future__ import annotations
 

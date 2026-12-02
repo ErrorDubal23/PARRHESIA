@@ -253,7 +253,7 @@ nueva de la verificación. La vigente se elige con una regla fija.
 
 Cada una de las 473 columnas tiene su descripción guardada en la propia base (\cod{COMMENT ON COLUMN},
 migración 0040). El diccionario completo se genera desde la base en
-\ruta{docs/entrega/diccionario_datos.md}; la Tabla~\ref{tab:dic} muestra las tablas que sostienen la
+\ruta{docs/diccionario_datos.md}; la Tabla~\ref{tab:dic} muestra las tablas que sostienen la
 verificación.
 
 \begin{table}[H]
@@ -319,7 +319,7 @@ aplica en Neo4j con \cod{MERGE}. Si Neo4j se pierde, se reconstruye completo des
 
 La base tiene \textbf{66 funciones}, \textbf{55 procedimientos}, \textbf{6 vistas} (una materializada)
 y \textbf{104 triggers}. Cada uno tiene su propósito guardado en la base (\cod{COMMENT ON}, migración
-0041) y está justificado uno por uno en \ruta{docs/entrega/anexo_logica.md}; el código agrupado por
+0041) y está justificado uno por uno en \ruta{docs/anexo_logica.md}; el código agrupado por
 tipo está en \cod{sql/01_schema.sql} a \cod{sql/05_triggers.sql}. Aquí se justifican los principales.
 
 \begin{table}[H]
@@ -398,7 +398,7 @@ Huellas & 2 & \cod{articulo_huella}: el mismo artículo no se guarda dos veces \
 \textbf{Datos de prueba y comprobación.} \cod{sql/06_seed.sql} carga una red mínima en SQL puro llamando a
 los procedimientos, y \cod{db/semillas/demo.py} carga la demostración completa (44 personas, 410
 publicaciones) por el mismo camino; los datos oficiales (2.173 observaciones de 8 series aprobadas) los
-traen los conectores. La API se demuestra con la colección de Postman de \cod{docs/entrega/}, un recorrido
+traen los conectores. La API se demuestra con la colección de Postman de \cod{documentacion/entrega/}, un recorrido
 CRUD de 14 peticiones. 500 pruebas automáticas intentan romper cada regla y esperan el error de la base.
 
 % =============================================================================

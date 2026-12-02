@@ -43,7 +43,7 @@ PostgreSQL 17 en Docker (`docker compose up -d`, puerto `5433` del computador). 
 | `0038_reacciones_respetan_la_privacidad.sql` | Auditoría: quien no era integrante podía reaccionar a una publicación de una comunidad privada conociendo su id; `reaccionar` ahora exige `puede_ver_publicacion` | Aplicada el 22 nov 2026 (respaldo `antes_0038.dump`) |
 | `0039_vistas.sql` | Vistas de lectura con su permiso propio: `oficial.ultimo_dato_serie`, `social.perfil_publico`, `social.actividad_comunidad`, `temas.cobertura_por_medio` y la vista materializada `verificacion.conclusiones_por_indicador` (índice único y refresco `CONCURRENTLY` por trigger tras cada verificación). `/v1/series` deja de contar periodos no aceptados | Aplicada el 23 nov 2026 (respaldo `antes_0039.dump`) |
 | `0040_diccionario_de_datos.sql` | Una descripción (`COMMENT ON COLUMN`) para cada una de las 473 columnas: el diccionario de datos vive en la base. Solo metadatos | Aplicada el 30 nov 2026 (respaldo `antes_0040.dump`) |
-| `0041_descripcion_de_la_logica.sql` | Una descripción (`COMMENT ON`) para cada trigger y cada función o procedimiento propio que no la tenía; de ahí sale `docs/entrega/anexo_logica.md`. Solo metadatos | Aplicada el 30 nov 2026 (respaldo `antes_0040.dump`) |
+| `0041_descripcion_de_la_logica.sql` | Una descripción (`COMMENT ON`) para cada trigger y cada función o procedimiento propio que no la tenía; de ahí sale `docs/anexo_logica.md`. Solo metadatos | Aplicada el 30 nov 2026 (respaldo `antes_0040.dump`) |
 | `0007_roles_por_servicio.sql` | Un rol por microservicio con permisos solo sobre su esquema; lecturas entre servicios por funciones `SECURITY DEFINER` | Aplicada el 21 nov 2026 |
 
 ## Cómo aplicarlas
@@ -269,4 +269,4 @@ SELECT social.rol_usuario('<id>');     -- funciona: es una función autorizada
 RESET ROLE;
 ```
 
-Equivalencias de nombres con el inglés: [docs/diseno/glosario_codigo.md](../docs/diseno/glosario_codigo.md).
+Equivalencias de nombres con el inglés: [documentacion/diseno/glosario_codigo.md](../documentacion/diseno/glosario_codigo.md).

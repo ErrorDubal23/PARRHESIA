@@ -1,4 +1,4 @@
-"""Lee los RSS de los medios registrados (docs/diseno/06_temas_del_dia.md).
+"""Lee los RSS de los medios registrados (documentacion/diseno/06_temas_del_dia.md).
 
 Solo título, resumen, enlace y fecha: el texto completo de los artículos no se
 descarga en la v1. El XML se lee con defusedxml, porque viene de afuera.

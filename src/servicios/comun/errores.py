@@ -1,4 +1,4 @@
-"""Errores con la misma forma en todos los servicios (docs/diseno/07_apis.md).
+"""Errores con la misma forma en todos los servicios (documentacion/diseno/07_apis.md).
 
 La base lanza códigos estables ("autor_inactivo: ..."); aquí se traducen a un estado
 HTTP y a un mensaje en español para la app:

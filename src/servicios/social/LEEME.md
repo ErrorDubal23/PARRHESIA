@@ -1,6 +1,6 @@
 # Servicio social
 
-Cuentas, publicaciones, seguimientos, reacciones, feed, tendencias y figuras públicas. Contrato: `docs/diseno/07_apis.md`, sección 1.
+Cuentas, publicaciones, seguimientos, reacciones, feed, tendencias y figuras públicas. Contrato: `documentacion/diseno/07_apis.md`, sección 1.
 
 ```bash
 uv run uvicorn servicios.social.api:app --port 8001    # documentación interactiva en http://127.0.0.1:8001/docs

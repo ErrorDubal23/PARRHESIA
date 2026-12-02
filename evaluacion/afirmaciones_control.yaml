@@ -2,7 +2,7 @@
 # evaluación v1 y ANTES de correrlas. Sirven para saber si las correcciones mejoraron el sistema o solo lo
 # ajustaron a las 30 frases de la v1: ninguna de estas frases se usó para corregir nada.
 #
-# Las expectativas salen de las reglas aprobadas del motor (docs/diseno/08_motor_de_reglas.md) y de los datos
+# Las expectativas salen de las reglas aprobadas del motor (documentacion/diseno/08_motor_de_reglas.md) y de los datos
 # oficiales que hay en la base ese día:
 #   - desempleo (DANE, GEIH): mar 2026 8,79 · abr 8,78 · may 8,02 · jul 8,10 · ago 9,36 (nota oficial del
 #     sismo) · ago 2025 8,60

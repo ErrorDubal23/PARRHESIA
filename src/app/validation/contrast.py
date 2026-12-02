@@ -53,7 +53,7 @@ class PeriodContrast:
     known_difference: bool = False
     details: tuple[str, ...] = ()
     # The series is the producer's own publication: on a mismatch its value is
-    # used anyway, with a mandatory review alert (docs/PROYECTO.md, filter 5).
+    # used anyway, with a mandatory review alert (documentacion/PROYECTO.md, filter 5).
     producer_prevails: bool = False
     checks: tuple[ContrastCheck, ...] = ()
 

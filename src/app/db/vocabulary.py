@@ -1,6 +1,6 @@
 """Bridge between the connectors' English values and the Spanish values stored in PostgreSQL.
 
-The database uses Spanish names (decision 14, docs/diseno/glosario_codigo.md); the
+The database uses Spanish names (decision 14, documentacion/diseno/glosario_codigo.md); the
 connectors and the domain stay in English. Every value crosses this module in both
 directions, so a value missing here fails loudly instead of being stored wrong.
 Catalog codes (series, indicators, sources, territories) are not translated.

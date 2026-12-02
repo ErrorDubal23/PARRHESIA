@@ -1,7 +1,7 @@
-# Conjunto de prueba v1: las 30 afirmaciones de docs/PROYECTO.md, con lo que se espera del sistema.
+# Conjunto de prueba v1: las 30 afirmaciones de documentacion/PROYECTO.md, con lo que se espera del sistema.
 #
 # Las expectativas se fijaron el 21 nov 2026 ANTES de correr la evaluación, a partir de:
-#   - las reglas aprobadas del motor (docs/diseno/08_motor_de_reglas.md): sin dato comparable si no hay
+#   - las reglas aprobadas del motor (documentacion/diseno/08_motor_de_reglas.md): sin dato comparable si no hay
 #     serie, periodo o dato; un cambio que la fuente no publica no se calcula; misma regla para todos;
 #   - los datos oficiales que hay en la base ese día (homicidios, inflación y desempleo; NO hay series de
 #     secuestro, extorsión, hurtos ni deuda pública, y el salario mínimo no tiene datos aceptados).

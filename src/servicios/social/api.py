@@ -2,7 +2,7 @@
 
     uv run uvicorn servicios.social.api:app --port 8001
 
-Contrato: docs/diseno/07_apis.md, sección 1. Toda escritura es un CALL a un
+Contrato: documentacion/diseno/07_apis.md, sección 1. Toda escritura es un CALL a un
 procedimiento de la base: la API nunca escribe en las tablas directamente, y cada
 petición es una transacción (si el procedimiento falla, no queda nada).
 """

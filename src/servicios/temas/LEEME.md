@@ -1,6 +1,6 @@
 # Servicio de temas del día
 
-De qué hablan los medios y qué cifras se dijeron. Diseño: `docs/diseno/06_temas_del_dia.md`.
+De qué hablan los medios y qué cifras se dijeron. Diseño: `documentacion/diseno/06_temas_del_dia.md`.
 
 | Archivo | Qué hace |
 |---|---|

@@ -2,7 +2,7 @@
 
     uv run uvicorn servicios.oficial.api:app --port 8005
 
-Contrato: docs/diseno/07_apis.md, sección 5. Las cifras viajan como texto (decisión 24):
+Contrato: documentacion/diseno/07_apis.md, sección 5. Las cifras viajan como texto (decisión 24):
 el valor es exactamente el publicado, sin redondear.
 """
 

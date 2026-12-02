@@ -89,7 +89,7 @@ REVISIONES: list[tuple[str, str, str]] = [
 
 
 def tablas_del_diseno() -> set[str]:
-    texto = "\n".join(p.read_text(encoding="utf-8") for p in (RAIZ / "docs" / "diseno").glob("*.md"))
+    texto = "\n".join(p.read_text(encoding="utf-8") for p in (RAIZ / "documentacion" / "diseno").glob("*.md"))
     return {n.split(".")[-1] for n in re.findall(r"`([a-z_.]+)`", texto)}
 
 
@@ -161,7 +161,7 @@ def main() -> int:
     tablas = [r[0] for r in conn.execute(f"""SELECT relnamespace::regnamespace::text || '.' || relname, relname FROM pg_class
                                                WHERE relkind IN ('r', 'v', 'm') AND relnamespace::regnamespace::text IN {PROPIOS}
                                                ORDER BY 1""").fetchall() if r[1] not in nombradas]
-    print(f"\n[BD-02c] Tablas o vistas de la base que docs/diseno no nombra: {'OK' if not tablas else len(tablas)}")
+    print(f"\n[BD-02c] Tablas o vistas de la base que documentacion/diseno no nombra: {'OK' if not tablas else len(tablas)}")
     for t in tablas:
         print("   -", t)
     hallazgos += len(tablas)

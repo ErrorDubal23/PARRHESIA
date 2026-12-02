@@ -2,7 +2,7 @@
 
     uv run uvicorn servicios.verificacion.api:app --port 8003
 
-Contrato: docs/diseno/07_apis.md, sección 2. Las cifras viajan como texto (decisión 24).
+Contrato: documentacion/diseno/07_apis.md, sección 2. Las cifras viajan como texto (decisión 24).
 """
 
 from __future__ import annotations

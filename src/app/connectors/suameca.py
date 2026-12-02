@@ -1,6 +1,6 @@
 """Banco de la República SUAMECA connector (undocumented JSON API behind the SUAMECA site).
 
-The official SDMX service does not carry these indicators (see docs/PROYECTO.md).
+The official SDMX service does not carry these indicators (see documentacion/PROYECTO.md).
 Because this API is undocumented, parse() checks every field it relies on and
 raises ShapeError on any change instead of guessing.
 """

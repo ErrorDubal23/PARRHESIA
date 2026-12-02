@@ -47,8 +47,8 @@ qué se comparte) que se alimenta sola desde PostgreSQL y sirve para el inicio, 
 | `sql/` | El mismo esquema agrupado por tipo, como lo sugiere el enunciado: `01_schema`, `02_functions`, `03_procedures`, `04_views`, `05_triggers`, `06_seed` (datos de prueba en SQL puro) y `07_permisos`. Se exporta de la base; la fuente de verdad son las migraciones |
 | `db/semillas/`, `db/consola/` | Datos de demostración y tareas de administración |
 | `diagramas/` | MER (notación de Chen), modelo relacional y grafo, en `.png` y `.drawio` |
-| `docs/diseno/` | Diseño del proyecto: MER, modelo relacional, grafo, lógica de la base, APIs, Docker |
-| `docs/entrega/` | Entrega final: el documento ([PDF](docs/entrega/documento/main.pdf)), el [diccionario de datos](docs/entrega/diccionario_datos.md), el [anexo con cada función, procedimiento, vista y trigger](docs/entrega/anexo_logica.md) y la colección de Postman para la demostración de la API |
+| `docs/` | Solo los entregables que pide el enunciado: el [diagrama entidad-relación](docs/diagrama_er.png), el [documento breve](docs/documento.pdf) y sus dos anexos, el [diccionario de datos](docs/diccionario_datos.md) y el [anexo con cada función, procedimiento, vista y trigger](docs/anexo_logica.md) |
+| `documentacion/` | Todo lo demás: el [brief del proyecto](documentacion/PROYECTO.md), el diseño (`diseno/`: MER, modelo relacional, grafo, lógica de la base, APIs, Docker) y la fuente en LaTeX del documento y la colección de Postman (`entrega/`) |
 | `src/servicios/` | Los microservicios |
 | `src/app/` | Conectores de datos oficiales (DANE, Banco de la República, Policía) |
 | `web/` | La página web |
@@ -203,7 +203,8 @@ Las pruebas crean una base temporal con todas las migraciones y la borran al ter
 
 ## Documentos de la entrega
 
-- **Documento** (5 páginas): [docs/entrega/documento/main.pdf](docs/entrega/documento/main.pdf). Fuente en LaTeX; se compila con `tectonic main.tex`.
+- **Documento** (5 páginas): [docs/documento.pdf](docs/documento.pdf). Fuente en LaTeX en `documentacion/entrega/documento/`; se compila con `tectonic main.tex` en esa carpeta y el `main.pdf` resultante se copia a `docs/documento.pdf`.
+- **Diagrama entidad-relación**: [docs/diagrama_er.png](docs/diagrama_er.png), los tres MER de `diagramas/` en una sola imagen.
 - **Diccionario de datos y anexo de la lógica**: se generan leyendo las descripciones guardadas en la base (`COMMENT ON`), junto con la carpeta `sql/`:
 
   ```bash
@@ -217,6 +218,6 @@ Las pruebas crean una base temporal con todas las migraciones y la borran al ter
   docker compose exec -T db sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB"' < sql/06_seed.sql
   ```
 
-- **Demostración de la API con Postman**: importar `docs/entrega/Parrhesia_API.postman_collection.json`, poner la contraseña en la variable `clave` y correr las 14 peticiones en orden (crear, leer, actualizar y retirar una publicación, y leer las vistas).
+- **Demostración de la API con Postman**: importar `documentacion/entrega/Parrhesia_API.postman_collection.json`, poner la contraseña en la variable `clave` y correr las 14 peticiones en orden (crear, leer, actualizar y retirar una publicación, y leer las vistas).
 
 Para revisar que PostgreSQL y Neo4j estén coherentes y que la base cumpla sus reglas: `uv run python scripts/auditoria/coherencia.py` (solo lee).

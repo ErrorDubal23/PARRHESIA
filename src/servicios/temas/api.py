@@ -2,7 +2,7 @@
 
     uv run uvicorn servicios.temas.api:app --port 8004
 
-Contrato: docs/diseno/07_apis.md, sección 4. Las conclusiones de las declaraciones
+Contrato: documentacion/diseno/07_apis.md, sección 4. Las conclusiones de las declaraciones
 las da el servicio de verificación (GET /v1/textos/declaracion_reportada/{id}).
 """
 

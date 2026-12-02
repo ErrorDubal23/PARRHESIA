@@ -2,5 +2,5 @@
 
 La app nunca llama a la IA. La IA solo lee textos y redacta: los valores oficiales,
 las comparaciones y las conclusiones salen de la base y de reglas fijas
-(docs/diseno/03_servicio_ia.md).
+(documentacion/diseno/03_servicio_ia.md).
 """

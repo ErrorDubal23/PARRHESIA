@@ -1,6 +1,6 @@
 # Servicio de IA
 
-Toma trabajos de `ia.trabajo`, llama al proveedor y guarda el resultado validado. No tiene API: la app nunca llama a la IA (docs/diseno/03_servicio_ia.md).
+Toma trabajos de `ia.trabajo`, llama al proveedor y guarda el resultado validado. No tiene API: la app nunca llama a la IA (documentacion/diseno/03_servicio_ia.md).
 
 | Archivo | Qué hace |
 |---|---|

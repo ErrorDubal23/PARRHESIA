@@ -1,6 +1,6 @@
 """Motor de reglas: decide la conclusión de una afirmación con el dato oficial. Sin IA.
 
-Reglas aprobadas el 21 nov 2026 (docs/diseno/08_motor_de_reglas.md):
+Reglas aprobadas el 21 nov 2026 (documentacion/diseno/08_motor_de_reglas.md):
   · la afirmación se une a una serie aprobada por indicador, variante y territorio; si no
     hay una que coincida exactamente, o falta el periodo, o el dato oficial no existe o
     está en cuarentena: SIN DATO COMPARABLE (nunca se usa algo parecido);

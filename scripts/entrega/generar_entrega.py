@@ -2,8 +2,8 @@
 
     uv run python scripts/entrega/generar_entrega.py
 
-- docs/entrega/diccionario_datos.md   cada tabla y columna con tipo, nulos, llaves y descripción (COMMENT ON)
-- docs/entrega/anexo_logica.md         cada función, procedimiento, vista y trigger con su propósito
+- docs/diccionario_datos.md   cada tabla y columna con tipo, nulos, llaves y descripción (COMMENT ON)
+- docs/anexo_logica.md         cada función, procedimiento, vista y trigger con su propósito
 - sql/01_schema.sql … 05_triggers.sql  el esquema exportado por tipo de objeto (estructura sugerida del enunciado)
 - sql/07_permisos.sql                  los GRANT de cada rol de servicio
 
@@ -198,7 +198,7 @@ def exportar_sql() -> dict[str, list[str]]:
 
 
 def main() -> int:
-    entrega = RAIZ / "docs" / "entrega"
+    entrega = RAIZ / "docs"
     entrega.mkdir(parents=True, exist_ok=True)
     with connect() as conn:
         (entrega / "diccionario_datos.md").write_text(diccionario(conn), encoding="utf-8")
@@ -212,7 +212,7 @@ def main() -> int:
                "-- las aplica en orden). Este archivo agrupa por tipo lo que las migraciones construyen.\n\n")
         (carpeta / archivo).write_text(cab + "\n".join(bloques), encoding="utf-8")
         print(f"sql/{archivo}: {len(bloques)} objetos")
-    print("docs/entrega/diccionario_datos.md y docs/entrega/anexo_logica.md listos")
+    print("docs/diccionario_datos.md y docs/anexo_logica.md listos")
     return 0
 
 

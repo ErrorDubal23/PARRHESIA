@@ -2,7 +2,7 @@
 
     uv run uvicorn servicios.grafo.api:app --port 8002
 
-Contrato: docs/diseno/07_apis.md, sección 3.
+Contrato: documentacion/diseno/07_apis.md, sección 3.
 """
 
 from __future__ import annotations

@@ -1,6 +1,6 @@
 """Copy what git owns into PostgreSQL: fichas, approvals, series notes, known differences, evidence manifests.
 
-Git is the source of truth for these (docs/PROYECTO.md); the database copy is
+Git is the source of truth for these (documentacion/PROYECTO.md); the database copy is
 rewritten on every run and never edited by hand. Approvals and evidence lines
 are only ever added, so their history survives later changes in git.
 """
@@ -19,7 +19,7 @@ from app.domain import Period
 from app.db.vocabulary import APPROVAL_STATUS, CATEGORY, FREQUENCY, LEVEL, SOURCE_ROLE, to_db
 from app.evidence import EVIDENCE_DIR, EvidenceManifest
 
-# Indicator categories of the v1 scope (docs/PROYECTO.md, section 4).
+# Indicator categories of the v1 scope (documentacion/PROYECTO.md, section 4).
 CATEGORIES = {
     "inflation": "economy",
     "unemployment": "economy",

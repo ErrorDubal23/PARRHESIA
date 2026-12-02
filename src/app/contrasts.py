@@ -1,6 +1,6 @@
 """Filter 5 runners for the inflation and unemployment series (SUAMECA and DANE).
 
-Rules (docs/PROYECTO.md, filter 5):
+Rules (documentacion/PROYECTO.md, filter 5):
 - SUAMECA and the DANE are contrasted in both directions. If they match, both
   observations are approved. If not, the SUAMECA value goes to quarantine and
   the DANE value is used with a mandatory review alert.

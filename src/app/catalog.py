@@ -165,7 +165,7 @@ class Ficha(_Model):
         provisional_until_march_next_year: SIEDCO data "solo hasta marzo del siguiente
         año pasarán a ser definitivos". Treating a period as final from 1 April of
         the following year is the project's interpretation, not an official Policía
-        rule (see docs/PROYECTO.md). Series without a provisional status are final
+        rule (see documentacion/PROYECTO.md). Series without a provisional status are final
         on release.
         """
         if self.status == "provisional_until_march_next_year":
