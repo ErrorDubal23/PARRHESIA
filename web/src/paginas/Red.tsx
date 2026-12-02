@@ -14,14 +14,16 @@ import { comoFallo, MostrarFallo, type Fallo } from "../componentes/NoEncontrado
 
 
 export function Inicio() {
-  const { usuario, cargando } = useSesion();
+  const { usuario, cargando, sinServicio } = useSesion();
   const abrir = usePublicar();
   const [feed, setFeed] = useState<{ publicaciones: Publicacion[]; fuente: string } | null>(null);
 
+  // Si falla, no se dice que el inicio está vacío: se dice que no se pudo cargar. Cuando el servidor
+  // vuelve (sinServicio pasa a false), se carga de nuevo.
   const cargar = useCallback(() => {
-    if (usuario) api<{ publicaciones: Publicacion[]; fuente: string }>("/social/v1/feed").then(setFeed).catch(() => setFeed({ publicaciones: [], fuente: "" }));
+    if (usuario) api<{ publicaciones: Publicacion[]; fuente: string }>("/social/v1/feed").then(setFeed).catch(() => setFeed({ publicaciones: [], fuente: "error" }));
   }, [usuario]);
-  useEffect(cargar, [cargar]);
+  useEffect(() => { if (!sinServicio) cargar(); }, [cargar, sinServicio]);
   useAlPublicar(cargar);
 
   if (cargando) return <span className="cargando"><i /><i /><i /></span>;
@@ -55,7 +57,10 @@ export function Inicio() {
       {feed?.fuente === "respaldo" && (
         <p className="aviso">La red ampliada no está disponible en este momento: por ahora ves solo a quienes sigues.</p>
       )}
-      {feed && feed.publicaciones.length === 0 && (
+      {feed?.fuente === "error" && (
+        <p className="aviso">No se pudo cargar tu inicio en este momento. Se cargará solo cuando el servidor vuelva.</p>
+      )}
+      {feed && feed.fuente !== "error" && feed.publicaciones.length === 0 && (
         <div className="vacio tarjeta">
           <h2>Tu inicio está vacío</h2>
           <p className="tenue">Sigue a otras personas desde los temas y las tendencias. Aquí aparecerá lo que publiquen en los últimos siete días.</p>

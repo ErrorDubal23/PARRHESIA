@@ -250,3 +250,14 @@ h1, h2, h3, h4 { font-family: var(--f-titulo); font-optical-sizing: auto; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* Aviso de servidor caído: abajo y al centro, encima de todo, hasta que el servidor vuelva. */
+.aviso-servicio {
+  position: fixed;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1000;
+  width: min(560px, calc(100vw - 32px));
+  box-shadow: var(--sombra);
+}

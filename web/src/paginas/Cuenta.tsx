@@ -66,15 +66,16 @@ function Pantalla({ referencia, titulo, ayuda, children }: { referencia: string;
 interface CuentaDemo { nombre_usuario: string; nombre_visible: string; rol: string; foto: string | null; descripcion: string }
 
 function AccesoRapido({ alEntrar }: { alEntrar: () => void }) {
-  const { refrescar } = useSesion();
+  const { refrescar, sinServicio } = useSesion();
   const [cuentas, setCuentas] = useState<CuentaDemo[]>([]);
   const [entrando, setEntrando] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   useEffect(() => {
+    if (sinServicio) return; // se vuelve a pedir la lista cuando el servidor regrese
     let vivo = true;
     api<{ cuentas: CuentaDemo[] }>("/social/v1/acceso-rapido").then((r) => vivo && setCuentas(r.cuentas)).catch(() => {});
     return () => { vivo = false; };
-  }, []);
+  }, [sinServicio]);
   if (!cuentas.length) return null;
   const entrarComo = async (nombre: string) => {
     setEntrando(nombre);
@@ -98,7 +99,7 @@ function AccesoRapido({ alEntrar }: { alEntrar: () => void }) {
       </summary>
       <div className="acceso-rapido__cuentas">
         {cuentas.map((c) => (
-          <button key={c.nombre_usuario} type="button" className="acceso-rapido__cuenta" disabled={entrando !== null}
+          <button key={c.nombre_usuario} type="button" className="acceso-rapido__cuenta" disabled={entrando !== null || sinServicio}
             onClick={() => entrarComo(c.nombre_usuario)}>
             <Avatar nombre={c.nombre_visible} foto={c.foto} />
             <span>
@@ -115,7 +116,7 @@ function AccesoRapido({ alEntrar }: { alEntrar: () => void }) {
 }
 
 export function Entrar() {
-  const { entrar, usuario, cargando } = useSesion();
+  const { entrar, usuario, cargando, sinServicio } = useSesion();
   const navegar = useNavigate();
   const [parametros] = useSearchParams();
   const [correo, setCorreo] = useState("");
@@ -147,7 +148,8 @@ export function Entrar() {
         </Campo>
         <CampoClave valor={clave} cambiar={setClave} />
         {error && <p className="aviso" role="alert">{error}</p>}
-        <button className="boton boton--ancho" disabled={enviando}>{enviando ? "Entrando…" : "Entrar a Parrhesia"} <span aria-hidden="true">→</span></button>
+        {sinServicio && !error && <p className="aviso" role="alert">No se puede iniciar sesión mientras el servidor no esté disponible.</p>}
+        <button className="boton boton--ancho" disabled={enviando || sinServicio}>{enviando ? "Entrando…" : "Entrar a Parrhesia"} <span aria-hidden="true">→</span></button>
       </form>
       <AccesoRapido alEntrar={() => navegar(destinoSeguro(parametros.get("siguiente")), { replace: true })} />
       <p className="acceso__nota">¿No tienes cuenta? <Link to="/registro" className="marca-texto">Créala aquí</Link></p>
@@ -168,7 +170,7 @@ export function fuerza(clave: string): { nivel: number; texto: string } {
 }
 
 export function Registro() {
-  const { entrar, usuario, cargando } = useSesion();
+  const { entrar, usuario, cargando, sinServicio } = useSesion();
   const navegar = useNavigate();
   const [datos, setDatos] = useState({ nombre_visible: "", nombre_usuario: "", correo: "", clave: "" });
   const [error, setError] = useState<string | null>(null);
@@ -214,7 +216,8 @@ export function Registro() {
           </div>
         )}
         {error && <p className="aviso" role="alert">{error}</p>}
-        <button className="boton boton--ancho" disabled={enviando}>{enviando ? "Creando…" : "Crear mi cuenta"} <span aria-hidden="true">→</span></button>
+        {sinServicio && !error && <p className="aviso" role="alert">No se pueden crear cuentas mientras el servidor no esté disponible.</p>}
+        <button className="boton boton--ancho" disabled={enviando || sinServicio}>{enviando ? "Creando…" : "Crear mi cuenta"} <span aria-hidden="true">→</span></button>
       </form>
       <p className="acceso__nota">¿Ya tienes cuenta? <Link to="/entrar" className="marca-texto">Inicia sesión</Link></p>
       <p className="acceso__seguridad">La contraseña se guarda cifrada con argon2id: nadie puede leerla, ni siquiera el equipo. Parrhesia no asigna a nadie un lado político.</p>
